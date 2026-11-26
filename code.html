@@ -1,0 +1,1047 @@
+<!DOCTYPE html><html class="h-full" lang="en" style="width: 390px; height: 100%; position: relative;"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}
+/* Motion & Micro-interaction Keyframes */
+@keyframes sparkle-twinkle {
+  0%, 100% { opacity: 0.3; transform: scale(0.8) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1.15) rotate(15deg); }
+}
+@keyframes pulse-subtle-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.45); }
+  50% { box-shadow: 0 0 0 8px rgba(37, 211, 102, 0); }
+}
+@keyframes float-subtle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-3px); }
+}
+@keyframes sheen-sweep {
+  0% { transform: translateX(-150%) skewX(-20deg); }
+  100% { transform: translateX(250%) skewX(-20deg); }
+}
+.sparkle-icon {
+  display: inline-block;
+  animation: sparkle-twinkle 2.4s ease-in-out infinite;
+}
+.sparkle-icon-delayed {
+  display: inline-block;
+  animation: sparkle-twinkle 3s ease-in-out infinite 1.2s;
+}
+.floating-cta-pulse {
+  animation: pulse-subtle-glow 2.5s infinite ease-in-out, float-subtle 4s ease-in-out infinite;
+}
+.btn-shine-effect {
+  position: relative;
+  overflow: hidden;
+}
+.btn-shine-effect::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(60deg, transparent, rgba(255,255,255,0.22), transparent);
+  transform: translateX(-150%) skewX(-20deg);
+  animation: sheen-sweep 5s infinite cubic-bezier(0.4, 0, 0.2, 1);
+  pointer-events: none;
+}
+.interactive-lift {
+  transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.28s ease;
+  will-change: transform, box-shadow;
+}
+.interactive-lift:active {
+  transform: scale(0.975);
+}
+@media (hover: hover) {
+  .interactive-lift:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 24px -4px rgba(0, 65, 50, 0.08), 0 4px 8px -2px rgba(0, 0, 0, 0.04);
+  }
+}
+/* Scroll-reveal system */
+.scroll-reveal {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+.scroll-reveal.revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary":"#745a37","on-primary":"#ffffff","tertiary-container":"#005b3d","surface-variant":"#d8e3fb","primary-container":"#0f5a47","outline-variant":"#bfc9c3","inverse-primary":"#90d4bc","surface-container-high":"#dee8ff","primary":"#004132","on-tertiary":"#ffffff","secondary-fixed-dim":"#e3c196","on-background":"#111c2d","on-error":"#ffffff","outline":"#6f7974","primary-fixed-dim":"#90d4bc","surface-dim":"#cfdaf2","on-secondary":"#ffffff","on-primary-container":"#8ccfb7","on-secondary-fixed":"#291800","tertiary-fixed-dim":"#4edea3","on-surface":"#111c2d","on-primary-fixed-variant":"#00513f","on-tertiary-fixed":"#002113","secondary-fixed":"#ffddb4","surface-bright":"#f9f9ff","surface-tint":"#256956","surface":"#f9f9ff","on-primary-fixed":"#002118","inverse-on-surface":"#ecf1ff","error":"#ba1a1a","on-surface-variant":"#3f4945","on-secondary-fixed-variant":"#5a4222","on-error-container":"#93000a","surface-container-low":"#f0f3ff","surface-container-lowest":"#ffffff","on-tertiary-container":"#47d99e","surface-container-highest":"#d8e3fb","secondary-container":"#fedaad","tertiary":"#00412b","primary-fixed":"#acf1d7","on-secondary-container":"#785e3b","error-container":"#ffdad6","background":"#f9f9ff","on-tertiary-fixed-variant":"#005236","tertiary-fixed":"#6ffbbe","surface-container":"#e7eeff","inverse-surface":"#263143"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.5rem","margin":"3rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-md":"1rem","space-xl":"2.5rem","margin-mobile":"1.25rem"},fontFamily:{"body-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-lg-mobile":["Noto Serif"],"body-md":["Plus Jakarta Sans"],"display-lg":["Noto Serif"],"body-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Noto Serif"],"headline-lg":["Noto Serif"],"title-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Noto Serif"]},fontSize:{"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"700"}],"headline-md":["26px",{"lineHeight":"34px","fontWeight":"500"}],"headline-lg":["38px",{"lineHeight":"46px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-md":["17px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen relative overflow-x-hidden"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe transition-all duration-300" id="main-header"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Open Menu" class="w-11 h-11 flex items-center justify-center text-primary active:scale-90 transition-transform rounded-xl hover:bg-surface-container-low" id="drawer-toggle-btn"><span class="material-symbols-outlined text-[26px]">menu</span></button><a class="flex items-center gap-2 min-w-0 group" data-path="home" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0 ring-1 ring-primary/20 group-hover:scale-105 transition-transform" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAo86CgvbR8U2jKNPX-d0nl7Z0fIlWjSr94VpNQ8XEW538n1yZ6Nf5i_sHr43ThRjRlinuVJjEs9sD1isfF9zuFlrM7J7w6DBoy0BVjb22ibBBsLoVGPtRnfB5Ov_SzYn0_-_1SB_bRoWazeG-N4ZYR9hhOrK9wvx0A-NvXE8L1jr5_lV0-wrmar50cOz7KInyeHHNhbQBVTnniHCUfabxJ0RzDOEiKmQBu9Iumlxv-t_W60o1Qn290OMSBJxwCgF3OEQ"><div class="flex flex-col truncate"><span class="font-headline-md text-headline-sm text-primary leading-tight truncate tracking-tight group-hover:text-primary-container transition-colors">JAB</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary -mt-1">Dubai</span></div></a></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="WhatsApp Concierge" class="relative w-11 h-11 rounded-full bg-[#25D366]/10 text-[#075E54] flex items-center justify-center hover:bg-[#25D366]/20 active:scale-90 transition-all shadow-sm group" href="https://wa.me/971568578302" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[22px] group-hover:rotate-12 transition-transform">chat</span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#25D366] ring-2 ring-white animate-ping"></span><span class="absolute top-1.5 right-1.5 w-2.5 h-2.5 rounded-full bg-[#25D366]"></span></a><a class="h-10 px-3.5 bg-primary text-on-primary rounded-xl flex items-center justify-center font-label-md text-label-md shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="book-a-cleaning" href="#"><span class="truncate">Book Now</span></a></div></div><div class="h-0.5 w-0 bg-gradient-to-r from-primary via-secondary to-[#25D366] transition-[width] duration-150" id="scroll-progress-bar"></div></header><div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="menu-overlay"></div><aside class="fixed top-0 left-0 bottom-0 w-[84%] max-w-[340px] bg-surface-container-lowest z-50 -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between shadow-2xl" id="mobile-drawer"><div class="flex flex-col h-full overflow-y-auto"><div class="h-16 px-gutter-mobile flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-2"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA78vQU_ZceVcvBgJkQ4VtQV82_fi4rmpkK8Ji82OBJGKbrER1WrweWjx5lA7DXgAaFLSOH-P4SPk1m1HNdzPRqHtDvb4CULlkZZdhKh-s6_PmXyxtPa0g85EbDbaFBjf3KYeOI6lZQd2_EGHEQlkIIK6FMooqIDS3IJkYq5rTb5tSttj2hbzW96J1K-65pjPhPnPmqhqsIAGQUwxx3SYjFNqy4_-P8W5u6GT6LagjLMBPJ3-2E9XajiedgQyUyRDHLWg"><span class="font-headline-md text-headline-sm text-primary tracking-tight">JAB Cleaning</span></div><button aria-label="Close Menu" class="w-11 h-11 flex items-center justify-center text-on-surface-variant active:scale-90 transition-transform" id="drawer-close-btn"><span class="material-symbols-outlined text-[24px]">close</span></button></div><div class="p-gutter-mobile flex flex-col gap-space-xs"><div class="px-3 py-2 text-label-sm font-label-sm uppercase tracking-wider text-secondary">Navigation</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-semibold"><a aria-current="page" class="flex items-center gap-3 px-3.5 h-11 rounded-xl transition-all active:scale-[0.98] bg-primary-container text-on-primary font-semibold shadow-sm" data-path="home" href="#"><span class="material-symbols-outlined text-[20px] text-primary">home</span><span class="font-body-md text-body-md">Home</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container active:scale-[0.98] transition-all" data-path="services" href="#"><span class="material-symbols-outlined text-[20px] text-primary">cleaning_services</span><span class="font-body-md text-body-md">Services</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container active:scale-[0.98] transition-all" data-path="sofa-cleaning" href="#"><span class="material-symbols-outlined text-[20px] text-primary">chair</span><span class="font-body-md text-body-md">Sofa Cleaning</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container active:scale-[0.98] transition-all" data-path="pricing" href="#"><span class="material-symbols-outlined text-[20px] text-primary">payments</span><span class="font-body-md text-body-md">Pricing</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container active:scale-[0.98] transition-all" data-path="book-a-cleaning" href="#"><span class="material-symbols-outlined text-[20px] text-primary">calendar_month</span><span class="font-body-md text-body-md">Book a Cleaning</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container active:scale-[0.98] transition-all" data-path="service-areas" href="#"><span class="material-symbols-outlined text-[20px] text-primary">map</span><span class="font-body-md text-body-md">Service Areas</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container active:scale-[0.98] transition-all" data-path="reviews" href="#"><span class="material-symbols-outlined text-[20px] text-primary">star</span><span class="font-body-md text-body-md">Reviews</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container active:scale-[0.98] transition-all" data-path="about-us" href="#"><span class="material-symbols-outlined text-[20px] text-primary">shield_with_heart</span><span class="font-body-md text-body-md">About Us</span></a></nav><div class="my-2 mx-3 h-[1px] bg-outline-variant/30"></div><div class="px-3 py-1 text-label-sm font-label-sm uppercase tracking-wider text-secondary">Portals</div><div class="flex flex-col gap-1"><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface-variant hover:bg-surface-container active:scale-[0.98] transition-all" data-path="staff-login" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-body-sm text-body-sm">Staff Login</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface-variant hover:bg-surface-container active:scale-[0.98] transition-all" data-path="admin-portal" href="#"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span class="font-body-sm text-body-sm">Admin Portal</span></a></div><div class="mt-4 p-4 rounded-xl bg-secondary-container/40 flex flex-col gap-2"><span class="font-label-md text-label-md text-on-secondary-container">Direct WhatsApp Booking</span><span class="font-body-sm text-body-sm text-on-surface-variant">Instant quotes for Dubai Villas &amp; Penthouses.</span><a class="mt-1 h-11 rounded-lg bg-[#25D366] text-white flex items-center justify-center gap-2 font-label-md text-label-md shadow-sm active:scale-95 transition-all btn-shine-effect" href="https://wa.me/971568578302" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[20px]">chat</span><span class="">WhatsApp: +971 56 857 8302</span></a></div></div></div></aside><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full">
+<!-- 1. HERO SECTION -->
+<section class="relative px-gutter-mobile pt-space-md pb-space-lg flex flex-col gap-space-md overflow-hidden bg-gradient-to-b from-surface-container-low via-surface to-surface">
+<!-- Subtle Botanical Watermark / Aura Background -->
+<div class="absolute -right-16 -top-12 w-64 h-64 rounded-full bg-secondary-container/20 blur-3xl pointer-events-none animate-pulse"></div>
+<div class="absolute -left-12 top-48 w-56 h-56 rounded-full bg-primary-fixed/30 blur-2xl pointer-events-none"></div>
+<!-- Trust Badge Pill with Sparkle Animation -->
+<div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-lowest shadow-sm self-start border border-primary/10 hover:border-primary/30 transition-colors">
+<span class="text-secondary text-sm sparkle-icon">✨</span>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-semibold">Dubai Premier Cleaning</span>
+<span class="text-secondary text-sm sparkle-icon-delayed">✨</span>
+</div>
+<!-- Main Headline & Subtitle -->
+<div class="flex flex-col gap-2 relative z-10">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">
+        A Cleaner Home. <br>
+<span class="italic font-display-lg-mobile font-normal text-secondary inline-block">More Time for You.</span>
+</h1>
+<p class="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+        Reliable home, villa, office, and specialist sofa sanitization across Dubai, delivered by background-checked, vetted cleaning professionals.
+      </p>
+</div>
+<!-- Dual Hero CTAs -->
+<div class="flex flex-col gap-2.5 pt-1 z-10">
+<a class="w-full h-13 py-3.5 px-6 rounded-xl bg-primary text-on-primary font-headline-sm text-headline-sm flex items-center justify-center gap-2 shadow-md active:scale-[0.96] transition-all btn-shine-effect interactive-lift" data-path="book-a-cleaning" href="#">
+<span class="material-symbols-outlined text-[22px]">calendar_month</span>
+<span class="">Book a Cleaning</span>
+</a>
+<a class="w-full h-12 py-3 px-5 rounded-xl bg-[#25D366] text-white font-label-md text-label-md flex items-center justify-center gap-2.5 shadow-sm active:scale-[0.96] transition-all btn-shine-effect interactive-lift" href="https://wa.me/971568578302" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="font-semibold">WhatsApp Us (+971 56 857 8302)</span>
+</a>
+</div>
+<!-- Visual Hero Image Container -->
+<div class="relative w-full h-52 rounded-2xl overflow-hidden shadow-md mt-2 group">
+<img alt="Pristine luxury Dubai living room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-out" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBy13yoUWuxL6Livv_S6LbeCTJZIVnCvXZz0ZmUH7lXCOIr14cpasYZUzkWN0qLzSh88ENw8awo47Br_pURIYl_KxYasWvMGotzdg0ehF1LVD8ITEj8IWG_SZ_pgZuJLV71LhW_I7JZbT3mJKNR6wIqwY0iNgt9FMPr2Ng5h31DEYShs0R3geZvwCNLi0qaq6X1NHRuylJDMH7d9tS7-6XF7pnu69IVKzZQKI8OOplHFjCz3SBo4KYt">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/60 via-transparent to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-white">
+<div class="flex items-center gap-1.5"><span class="material-symbols-outlined text-emerald-300 text-sm">verified</span><span class="text-xs font-semibold tracking-wide">Hospitality Grade Standard</span></div>
+<span class="text-xs bg-white/20 backdrop-blur-md px-2.5 py-0.5 rounded-full font-medium">Dubai Luxury Care</span>
+</div>
+</div>
+<!-- 4 Dubai Trust Badges -->
+<div class="grid grid-cols-2 gap-2.5 pt-1">
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2.5 interactive-lift border border-outline-variant/20">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Vetted Team</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Full background check</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2.5 interactive-lift border border-outline-variant/20">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Flexible Time</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Same-day slots open</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2.5 interactive-lift border border-outline-variant/20">
+<div class="w-9 h-9 rounded-lg bg-primary-container text-on-primary flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">verified_user</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">100% Quality</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Complimentary reclean</span>
+</div>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2.5 interactive-lift border border-outline-variant/20">
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[20px]">location_on</span>
+</div>
+<div class="flex flex-col min-w-0">
+<span class="font-label-md text-label-md text-on-surface truncate">Dubai-Wide</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant truncate">Direct villa dispatch</span>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. FAST BOOKING QUICK-BAR / CONFIGURATOR -->
+<section class="px-gutter-mobile -mt-2 mb-space-md z-20 scroll-reveal revealed">
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-lg flex flex-col gap-3 border border-outline-variant/30">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px] sparkle-icon">tune</span>
+<h2 class="font-headline-sm text-headline-sm text-primary">Instant Estimate Calculator</h2>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase bg-secondary-container/40 px-2 py-0.5 rounded-md flex items-center gap-1 font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-[#25D366] animate-pulse"></span> Live Quote
+</span>
+</div>
+<!-- Quick Selector Chips -->
+<div class="grid grid-cols-4 gap-1.5 p-1 rounded-xl bg-surface-container-low" id="quote-service-group">
+<button class="service-chip py-2 px-1 text-center rounded-lg bg-primary text-on-primary font-label-md text-label-md transition-all active:scale-95 shadow-sm" data-service="villa" type="button">
+          Villa
+        </button>
+<button class="service-chip py-2 px-1 text-center rounded-lg text-on-surface-variant font-label-md text-label-md transition-all active:scale-95 hover:bg-surface-container" data-service="apartment" type="button">
+          Apartment
+        </button>
+<button class="service-chip py-2 px-1 text-center rounded-lg text-on-surface-variant font-label-md text-label-md transition-all active:scale-95 hover:bg-surface-container" data-service="sofa" type="button">
+          Sofa
+        </button>
+<button class="service-chip py-2 px-1 text-center rounded-lg text-on-surface-variant font-label-md text-label-md transition-all active:scale-95 hover:bg-surface-container" data-service="deep" type="button">
+          Deep Clean
+        </button>
+</div>
+<!-- Configurator Detail Row -->
+<div class="p-3 rounded-xl bg-surface-container-low/60 flex items-center justify-between transition-all duration-300 border border-outline-variant/10" id="quote-card-box">
+<div class="flex flex-col transition-all duration-300" id="quote-text-container">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider" id="quote-unit-label">Standard Scope</span>
+<span class="font-headline-sm text-headline-sm text-primary transition-all duration-200" id="quote-display-price">From AED 60 / hr</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="quote-display-sub">Minimum 2-3 hours • Green Supplies</span>
+</div>
+<a class="h-10 px-4 rounded-xl bg-secondary text-on-secondary font-label-md text-label-md flex items-center gap-1.5 shadow-sm active:scale-95 transition-transform btn-shine-effect" href="https://wa.me/971568578302?text=Hello%20JAB%20Cleaning,%20I%20would%20like%20an%20instant%20quote%20for%20Dubai%20cleaning" id="quote-instant-cta" rel="noopener noreferrer" target="_blank">
+<span class="">Quote Now</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 3. SERVICES OVERVIEW (Cards) -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-md scroll-reveal revealed">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Pristine Craftsmanship
+</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Dubai Cleaning Services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Tailored sanitation packages designed specifically for Dubai's dust climate and luxury real estate.</p>
+</div>
+<div class="flex flex-col gap-3.5">
+<!-- Card 1: Villa & Home Cleaning -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20 group">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[28px]">villa</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-1 rounded-full uppercase font-semibold">Most Requested</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Villa &amp; Home Cleaning</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Comprehensive scheduled care for bedrooms, bathrooms, gourmet kitchens, marble living halls, and multi-story residences.</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<a class="font-label-md text-label-md text-secondary hover:text-primary flex items-center gap-1 group/btn" data-path="services" href="#">
+<span class="">Learn More</span>
+<span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="h-9 px-4 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="book-a-cleaning" href="https://wa.me/971568578302?text=Hello%20JAB%20Cleaning%20Services,%20I%20would%20like%20to%20book%20a%20Villa%20%26%20Home%20Cleaning." target="_blank">
+            Book Now
+          </a>
+</div>
+</div>
+<!-- Card 2: Deep Cleaning -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20 group">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-300">
+<span class="material-symbols-outlined text-[28px]">sanitizer</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-container text-on-secondary-container px-2.5 py-1 rounded-full uppercase font-semibold">360° Disinfection</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Deep Sanitization Clean</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Heavy-duty descaling, grout purification, high-reach surfaces, AC vent grill extraction, and intense kitchen degreasing.</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<a class="font-label-md text-label-md text-secondary hover:text-primary flex items-center gap-1 group/btn" data-path="services" href="#">
+<span class="">Learn More</span>
+<span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="h-9 px-4 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="book-a-cleaning" href="#">
+            Book Now
+          </a>
+</div>
+</div>
+<!-- Card 3: Sofa Cleaning -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20 group">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[28px]">chair</span>
+</div>
+<span class="font-label-sm text-label-sm bg-tertiary-fixed text-on-tertiary-fixed-variant px-2.5 py-1 rounded-full uppercase font-semibold">Fabric Care</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Sofa &amp; Upholstery Extraction</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">High-vacuum sand extraction, micro-foam stain removal, steam sanitization, and conditioning for fine fabric and leather couches.</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<a class="font-label-md text-label-md text-secondary hover:text-primary flex items-center gap-1 group/btn" data-path="sofa-cleaning" href="#">
+<span class="">Learn More</span>
+<span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="h-9 px-4 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="book-a-cleaning" href="#">
+            Book Now
+          </a>
+</div>
+</div>
+<!-- Card 4: Office Cleaning -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20 group">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-surface-variant text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[28px]">corporate_fare</span>
+</div>
+<span class="font-label-sm text-label-sm bg-surface-container text-on-surface-variant px-2.5 py-1 rounded-full uppercase font-semibold">Commercial</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Office &amp; Executive Workspaces</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Daily or periodic corporate cleaning for boardroom tables, glass partitions, ergonomic chairs, workstations, and pantry hygiene.</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<a class="font-label-md text-label-md text-secondary hover:text-primary flex items-center gap-1 group/btn" data-path="services" href="#">
+<span class="">Learn More</span>
+<span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="h-9 px-4 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="book-a-cleaning" href="#">
+            Book Now
+          </a>
+</div>
+</div>
+<!-- Card 5: Move-In / Move-Out Cleaning -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20 group">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-secondary-container/60 text-secondary flex items-center justify-center group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-300">
+<span class="material-symbols-outlined text-[28px]">local_shipping</span>
+</div>
+<span class="font-label-sm text-label-sm bg-secondary-fixed text-on-secondary-fixed-variant px-2.5 py-1 rounded-full uppercase font-semibold">Ejari Turnover</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Move-In / Move-Out Cleaning</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Handover inspection-ready cleanliness. Full cupboard interior scrubbing, paint dust removal, appliance detailing, and wall spot cleaning.</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<a class="font-label-md text-label-md text-secondary hover:text-primary flex items-center gap-1 group/btn" data-path="services" href="#">
+<span class="">Learn More</span>
+<span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="h-9 px-4 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="book-a-cleaning" href="#">
+            Book Now
+          </a>
+</div>
+</div>
+<!-- Card 6: Regular Routine Cleaning -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20 group">
+<div class="flex items-start justify-between">
+<div class="w-12 h-12 rounded-xl bg-primary-container text-on-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[28px]">event_repeat</span>
+</div>
+<span class="font-label-sm text-label-sm bg-primary-fixed text-on-primary-fixed-variant px-2.5 py-1 rounded-full uppercase font-semibold">Subscriptions</span>
+</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface group-hover:text-primary transition-colors">Regular Scheduled Maintenance</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Weekly, bi-weekly, or monthly recurring service with your designated favorite cleaning specialist to keep your home continuously radiant.</p>
+</div>
+<div class="flex items-center justify-between pt-1">
+<a class="font-label-md text-label-md text-secondary hover:text-primary flex items-center gap-1 group/btn" data-path="pricing" href="#">
+<span class="">Learn More</span>
+<span class="material-symbols-outlined text-[16px] group-hover/btn:translate-x-1 transition-transform">chevron_right</span>
+</a>
+<a class="h-9 px-4 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="book-a-cleaning" href="#">
+            Book Now
+          </a>
+</div>
+</div>
+</div>
+</section>
+<!-- 4. DEDICATED FEATURED SPOTLIGHT: SOFA RESTORATION -->
+<section class="my-space-md px-gutter-mobile scroll-reveal revealed">
+<div class="p-5 rounded-2xl bg-gradient-to-br from-primary-container to-primary text-on-primary shadow-xl flex flex-col gap-4 relative overflow-hidden">
+<!-- Decorative Leaf Element with Gentle Floating -->
+<div class="absolute -right-8 -bottom-8 opacity-10 text-on-primary pointer-events-none" style="animation: float-subtle 6s ease-in-out infinite;">
+<span class="material-symbols-outlined text-[180px]">spa</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary-fixed text-[22px] sparkle-icon">auto_awesome</span>
+<span class="font-label-sm text-label-sm text-secondary-fixed uppercase tracking-wider font-semibold">Desert Climate Specialist</span>
+</div>
+<div class="flex flex-col gap-2">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-on-primary leading-tight">
+          Bring Your Sofa <br>
+<span class="italic font-display-lg-mobile font-normal text-secondary-fixed">Back to Life</span>
+</h2>
+<p class="font-body-sm text-body-sm text-on-primary/90 leading-relaxed">
+          Dubai's high-humidity and airborne desert dust penetrate deep into upholstery fibers, creating hidden allergens and dulling fabric luster. Our industrial wet-extraction system restores your sofa to showroom state.
+        </p>
+</div>
+<!-- Problem/Solution Chips Grid -->
+<div class="grid grid-cols-2 gap-2 pt-1">
+<div class="p-2.5 rounded-xl bg-on-primary/10 backdrop-blur-sm flex items-center gap-2 hover:bg-on-primary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">grain</span>
+<span class="font-label-md text-label-md text-on-primary">Dust &amp; Sand Extraction</span>
+</div>
+<div class="p-2.5 rounded-xl bg-on-primary/10 backdrop-blur-sm flex items-center gap-2 hover:bg-on-primary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">coffee</span>
+<span class="font-label-md text-label-md text-on-primary">Food &amp; Beverage Stains</span>
+</div>
+<div class="p-2.5 rounded-xl bg-on-primary/10 backdrop-blur-sm flex items-center gap-2 hover:bg-on-primary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">sanitizer</span>
+<span class="font-label-md text-label-md text-on-primary">Deep Sanitization</span>
+</div>
+<div class="p-2.5 rounded-xl bg-on-primary/10 backdrop-blur-sm flex items-center gap-2 hover:bg-on-primary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">pets</span>
+<span class="font-label-md text-label-md text-on-primary">Pet Odors &amp; Dander</span>
+</div>
+<div class="p-2.5 rounded-xl bg-on-primary/10 backdrop-blur-sm flex items-center gap-2 hover:bg-on-primary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">cleaning_bucket</span>
+<span class="font-label-md text-label-md text-on-primary">Everyday Buildup</span>
+</div>
+<div class="p-2.5 rounded-xl bg-on-primary/10 backdrop-blur-sm flex items-center gap-2 hover:bg-on-primary/20 transition-colors">
+<span class="material-symbols-outlined text-secondary-fixed text-[18px]">texture</span>
+<span class="font-label-md text-label-md text-on-primary">Fiber Restoration</span>
+</div>
+</div>
+<!-- Interactive Before / After Comparison Showcase with smooth dragging -->
+<div class="mt-2 flex flex-col gap-2">
+<div class="relative w-full h-56 rounded-xl overflow-hidden shadow-lg select-none touch-none cursor-ew-resize" id="sofa-compare-container">
+<!-- After (Bottom Layer) -->
+<div class="absolute inset-0 w-full h-full pointer-events-none">
+<img class="w-full h-full object-cover" data-alt="After professional wet-cleaning: Pristine crisp beige designer sofa in luxury Dubai apartment, restored fabric grain, completely spotless and hygienic with warm sunlight" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbCKHYqCHLkd-84x8t1LMB27ozKyvvEShn7iKVac1JcXY2PM3bxWqXcXIOHwDt0V8Z3dcpMqqTEp1uwx8dFctV9QSEmh5b7DpIC7DNKB6JrzALfwaNFnRp4x3nfkKQThNRw96mfU7B5njlQwJGtTe8Tp0XBy7JwVyikjrSuVpQFaMMY-hv3Vpgg7ZgWeDgQnzIBh9spaUE4z_pyQ-ySlBIrHr6t7CUXu_cWrn5a0CtXw1AQVKOQVWL">
+<span class="absolute bottom-3 right-3 px-2.5 py-1 rounded-md bg-primary/90 backdrop-blur-md text-on-primary font-label-sm text-label-sm uppercase tracking-wider font-semibold shadow-sm">After Treatment</span>
+</div>
+<!-- Before (Clipped Layer) -->
+<div class="absolute inset-0 w-1/2 h-full overflow-hidden pointer-events-none transition-[width] duration-75 ease-out" id="sofa-before-layer">
+<img class="w-full h-full object-cover max-w-none" data-alt="Before cleaning: Stained grey-tinted fabric sofa with visible watermarks, dust settling, coffee residue, and darkened armrests before professional cleaning" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBYqSH8iN06bREFij3lSKeKwuIqFU9-lNq7p0iYxRZyKTEKilg7TydkW9GwQfNKmSrpXYIVfqzDbLE2Yv-p4DHypu3UQeCFU0TjAbj84glkImyWtX537SI8haNte8cpOqOQvVfcU4ldFzs8OvYcShY08YtFiLCwi5iGJTElnHA0CWpRlOMnwn9Bkm57M0ba1V5PB-bPchVRYWWjcORZ6Y3W6E97UnnuY7BkGfuMkitvN9I_-zTYrJQP" style="width: 358px; height: 100%;">
+<span class="absolute bottom-3 left-3 px-2.5 py-1 rounded-md bg-inverse-surface/90 backdrop-blur-md text-inverse-on-surface font-label-sm text-label-sm uppercase tracking-wider font-semibold shadow-sm">Before JAB</span>
+</div>
+<!-- Drag Slider Line with Enhanced Grip -->
+<div class="absolute top-0 bottom-0 left-1/2 -ml-3 w-6 flex items-center justify-center cursor-ew-resize" id="sofa-slider-handle">
+<div class="w-0.5 h-full bg-white shadow-[0_0_8px_rgba(0,0,0,0.4)]"></div>
+<div class="absolute w-8 h-8 rounded-full bg-secondary text-on-secondary shadow-lg flex items-center justify-center ring-2 ring-white hover:scale-110 active:scale-95 transition-transform">
+<span class="material-symbols-outlined text-[18px]">drag_indicator</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-center gap-1.5 text-secondary-fixed">
+<span class="material-symbols-outlined text-sm">swipe</span>
+<span class="font-body-sm text-body-sm text-center italic">Drag slider left/right to view fiber extraction</span>
+</div>
+</div>
+<!-- Sofa Direct CTA Group -->
+<div class="flex flex-col gap-2 pt-2">
+<a class="w-full h-12 rounded-xl bg-secondary text-on-secondary font-label-md text-label-md flex items-center justify-center gap-2 shadow-md active:scale-95 transition-all btn-shine-effect" data-path="sofa-cleaning" href="#">
+<span class="material-symbols-outlined text-[20px]">chair</span>
+<span class="">Book Sofa Cleaning</span>
+</a>
+<a class="w-full h-11 rounded-xl bg-on-primary/10 text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 hover:bg-on-primary/20 active:scale-95 transition-all" href="https://wa.me/971568578302?text=Hello%20JAB%20Cleaning,%20I'd%20like%20a%20quote%20for%20Sofa%20Sanitization" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="">WhatsApp Quick Sofa Quote</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 5. VISUAL BEFORE & AFTER GALLERY -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-md scroll-reveal revealed">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-1.5">
+<span class="sparkle-icon">✨</span> Visible Excellence
+</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Before &amp; After Transformation</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Real, unedited hygiene results from residences across Palm Jumeirah, Emirates Hills, and Downtown Dubai.</p>
+</div>
+<!-- Category Filter Tabs with Fluid Active Indicator -->
+<div class="flex gap-2 overflow-x-auto pb-1 scrollbar-none" id="gallery-tabs">
+<button class="gallery-tab px-3.5 py-1.5 rounded-full bg-primary text-on-primary font-label-md text-label-md shrink-0 transition-all shadow-sm active:scale-95" data-category="kitchen">Kitchen Degreasing</button>
+<button class="gallery-tab px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-all active:scale-95 hover:bg-surface-container-highest" data-category="sofa">Sofa Cleaning</button>
+<button class="gallery-tab px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-all active:scale-95 hover:bg-surface-container-highest" data-category="deep">Deep Cleaning</button>
+<button class="gallery-tab px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-all active:scale-95 hover:bg-surface-container-highest" data-category="bathroom">Bathroom</button>
+<button class="gallery-tab px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-all active:scale-95 hover:bg-surface-container-highest" data-category="villa">Villa Hall</button>
+<button class="gallery-tab px-3.5 py-1.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-md text-label-md shrink-0 transition-all active:scale-95 hover:bg-surface-container-highest" data-category="office">Office Space</button>
+</div>
+<!-- Transformation Card with Fade Transition -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20 transition-all duration-300" id="gallery-display-card">
+<div class="grid grid-cols-2 gap-2">
+<div class="relative h-44 rounded-xl overflow-hidden bg-surface-container group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="Before deep clean: Kitchen stainless steel stove cooktop and backsplash covered in hardened grease, oil burns and cooking grime" id="gallery-img-before" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCSvy0s7Z8GP_JVAQRl4b_ImkxZXMixz3rUhcePh-CAYjQeYLY7u7ercKiiaPtCIXAnFrufY8Y7mq3NkVDSO9h-juH33eyIbj2cXMOKfI17lQ50M2SdiP1eP3KPeHB5sxfA75Rn00jUoTiItrhqxyRR1yN6y5f0TCVsFK3iC6ayFiW6q1ZfTV4zLqQjxJS9M2c_WN4BH5EQUzLPP2jOXsgEhC2eumSAsUQBz7wCPAyZMI0xdkJQKrKf">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-inverse-surface/80 backdrop-blur-sm text-inverse-on-surface font-label-sm text-label-sm uppercase font-semibold">Before</span>
+</div>
+<div class="relative h-44 rounded-xl overflow-hidden bg-surface-container group">
+<img class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" data-alt="After deep clean: Sparkling stainless steel luxury kitchen stovetop perfectly polished, reflective and grease-free with warm recessed kitchen lighting" id="gallery-img-after" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBfJWr60_d0lnya24CIZiO3noXNOlwKAYWbrShgOpTuBnWpjx6_P72jV4aPa-QEe88TbiIEIqz04NDL2VdIaEGuaswGWaXZDbWK_eVNipfU3OwWIGheXgh8FRL5Ikz8aZ1Q_og47Re_U1gmoNsIc0nxoT6bztZPVeK4PAOYqISdjr__M68BURVmWBqt7U149f4pbUKHxBlSrxo6zHofwP7Z65EnR29dSp4C1sup4Lx6qZV78_r9g_5E">
+<span class="absolute top-2 left-2 px-2 py-0.5 rounded-md bg-primary/90 backdrop-blur-sm text-on-primary font-label-sm text-label-sm uppercase font-semibold">After</span>
+</div>
+</div>
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface" id="gallery-title">Luxury Kitchen Degreasing</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="gallery-desc">Emirates Hills Residence • 4 Hours Detailed Polish</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase bg-secondary-container/50 px-2 py-1 rounded-md font-semibold">[Verified Tag]</span>
+</div>
+</div>
+</section>
+<!-- 6. TRANSPARENT EDITABLE PRICING SECTION -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-md bg-surface-container-low/50 rounded-3xl my-space-sm p-4 scroll-reveal revealed">
+<div class="flex flex-col gap-1">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">Straightforward Rates</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant bg-surface-container-lowest px-2 py-0.5 rounded-md font-medium">[Admin Configurable]</span>
+</div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Dubai Cleaning Rates</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">No hidden transport surcharge across standard Dubai districts. All green equipment &amp; microfiber cloths included.</p>
+</div>
+<!-- Pricing Grid -->
+<div class="flex flex-col gap-3">
+<!-- Tier 1: Regular Home Cleaning -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Regular Home Cleaning</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Standard routine upkeep</span>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary font-bold">From AED [30]</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">/ hour</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="">Standard 2 or 3-hour minimum booking</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="">Dusting, vacuuming, mopping, bathroom sanitization</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="">Supplies &amp; eco-chemicals available on demand</span>
+</div>
+</div>
+<a class="w-full h-11 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="book-a-cleaning" href="#">
+<span class="">Book Regular Cleaning</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Tier 2: Deep Cleaning Package (Featured) -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-md flex flex-col gap-3 relative overflow-hidden interactive-lift border-2 border-secondary/30">
+<div class="absolute top-0 left-0 right-0 h-1.5 bg-gradient-to-r from-secondary via-secondary-fixed to-secondary"></div>
+<div class="flex justify-between items-start pt-1">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Comprehensive Deep Clean</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Villas, Penthouses &amp; Mansions</span>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-secondary font-bold">Custom Quote</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Based on Sq. Ft</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span class="">Hospital-grade descaling of grout, ovens, hoods</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span class="">High-pressure window glass &amp; balcony track care</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-secondary">check_circle</span>
+<span class="">Multi-cleaner specialized team with supervisor</span>
+</div>
+</div>
+<a class="w-full h-11 rounded-xl bg-secondary text-on-secondary font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all btn-shine-effect" href="https://wa.me/971568578302?text=Hello%20JAB%20Cleaning,%20I'd%20like%20a%20Deep%20Cleaning%20estimate%20for%20my%20Dubai%20home" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span class="">Request Free Deep Clean Quote</span>
+</a>
+</div>
+<!-- Tier 3: Sofa & Upholstery Extraction -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Sofa &amp; Upholstery Care</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Fabric, velvet &amp; leather seats</span>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary font-bold">From AED [45]</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">per seat</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="">Available for 2, 3, 5-seater &amp; modular L-shapes</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="">Anti-bacterial steam &amp; wet injection extraction</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="">Rapid 2-to-3 hour dry time guarantee</span>
+</div>
+</div>
+<a class="w-full h-11 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all btn-shine-effect" data-path="sofa-cleaning" href="#">
+<span class="">Book Sofa Cleaning</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+<!-- Tier 4: Commercial & Office -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-3 interactive-lift border border-outline-variant/20">
+<div class="flex justify-between items-start">
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface">Office &amp; Corporate Spaces</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Retainers &amp; scheduled contracts</span>
+</div>
+<div class="text-right">
+<span class="font-headline-md text-headline-md text-primary font-bold">Custom SLA</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant block">Weekly / Monthly</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5 text-on-surface-variant font-body-sm text-body-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="">Flexible evening or weekend corporate cleaning</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary">check_circle</span>
+<span class="">Sanitized reception, pantries, meeting boardrooms</span>
+</div>
+</div>
+<a class="w-full h-11 rounded-xl bg-primary text-on-primary font-label-md text-label-md flex items-center justify-center gap-2 shadow-sm active:scale-95 transition-all btn-shine-effect" href="https://wa.me/971568578302?text=Hello%20JAB%20Cleaning,%20I'd%20like%20to%20inquire%20about%20Office%20Cleaning" rel="noopener noreferrer" target="_blank">
+<span class="">Inquire Corporate SLA</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+</div>
+</div>
+</section>
+<!-- 7. WHY CHOOSE US (6 Trust Pillars) -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-md scroll-reveal revealed">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> The JAB Distinction
+</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Why Dubai Trusts Us</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">We combine Swiss-grade hospitality precision with certified Dubai Municipality standards.</p>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Pillar 1 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2 interactive-lift border border-outline-variant/20 group">
+<div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[22px]">verified_user</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Trained &amp; Vetted</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">100% background checked, uniformed, and hotel-trained personnel.</p>
+</div>
+<!-- Pillar 2 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2 interactive-lift border border-outline-variant/20 group">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-300">
+<span class="material-symbols-outlined text-[22px]">alarm_on</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-secondary transition-colors">Punctual Timing</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Guaranteed arrival within chosen time window with live dispatch updates.</p>
+</div>
+<!-- Pillar 3 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2 interactive-lift border border-outline-variant/20 group">
+<div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[22px]">eco</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Eco Chemistry</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Non-toxic, allergen-free solutions safe for children, toddlers, and pets.</p>
+</div>
+<!-- Pillar 4 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2 interactive-lift border border-outline-variant/20 group">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-300">
+<span class="material-symbols-outlined text-[22px]">thumb_up</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-secondary transition-colors">Quality Assured</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">If you spot any missed corner, we dispatch a complimentary touch-up.</p>
+</div>
+<!-- Pillar 5 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2 interactive-lift border border-outline-variant/20 group">
+<div class="w-10 h-10 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:scale-110 group-hover:bg-primary group-hover:text-on-primary transition-all duration-300">
+<span class="material-symbols-outlined text-[22px]">event_repeat</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-primary transition-colors">Free Reschedule</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Easily postpone or adjust your appointment via WhatsApp up to 4 hrs prior.</p>
+</div>
+<!-- Pillar 6 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2 interactive-lift border border-outline-variant/20 group">
+<div class="w-10 h-10 rounded-xl bg-secondary/10 text-secondary flex items-center justify-center group-hover:scale-110 group-hover:bg-secondary group-hover:text-on-secondary transition-all duration-300">
+<span class="material-symbols-outlined text-[22px]">support_agent</span>
+</div>
+<h3 class="font-title-md text-title-md text-on-surface group-hover:text-secondary transition-colors">24/7 WhatsApp</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Instant concierge support directly on WhatsApp with rapid response.</p>
+</div>
+</div>
+</section>
+<!-- 8. VERIFIED CUSTOMER TESTIMONIALS -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-md scroll-reveal revealed">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-1.5">
+<span class="sparkle-icon">✨</span> Neighborhood Reviews
+</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Loved Across Dubai</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Over 1,200+ five-star cleans completed across premier residential towers and gated communities.</p>
+</div>
+<!-- Review Carousel Cards -->
+<div class="flex flex-col gap-3">
+<!-- Review 1 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2.5 interactive-lift border border-outline-variant/20">
+<div class="flex items-center justify-between">
+<div class="flex text-[#FFB800] text-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/40 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> [Verified Review]
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic leading-relaxed">
+          "The sofa extraction saved our light cream fabric sofa after a large gathering. All sand and coffee rings vanished completely. Arrived strictly on time at Dubai Marina."
+        </p>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Tariq M.</span>
+
+</div>
+</div>
+<!-- Review 2 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2.5 interactive-lift border border-outline-variant/20">
+<div class="flex items-center justify-between">
+<div class="flex text-[#FFB800] text-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/40 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> [Verified Review]
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic leading-relaxed">
+          "We book JAB twice a week for our villa in Arabian Ranches. The staff is extremely discreet, polite, and thorough. Our marble floors have never looked better."
+        </p>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Sarah &amp; Dan K.</span>
+
+</div>
+</div>
+<!-- Review 3 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2.5 interactive-lift border border-outline-variant/20">
+<div class="flex items-center justify-between">
+<div class="flex text-[#FFB800] text-sm">
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+<span class="material-symbols-outlined text-[18px]" style="font-variation-settings: &quot;FILL&quot; 1;">star</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-container/40 px-2 py-0.5 rounded-full font-medium flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> [Verified Review]
+</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface italic leading-relaxed">
+          "Deep move-in clean before our tenants arrived at Downtown Dubai. Passed landlord inspection effortlessly. Highly recommend their WhatsApp team for rapid replies."
+        </p>
+<div class="flex items-center justify-between pt-1 border-t border-surface-container">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Rashid Al Falasi</span>
+
+</div>
+</div>
+</div>
+</section>
+<!-- 9. DUBAI SERVICE AREAS INTERACTIVE GRID -->
+<section class="px-gutter-mobile py-space-sm flex flex-col gap-space-md scroll-reveal revealed">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> City-Wide Dispatch
+</span>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary">Dubai Service Areas</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Dedicated mobile teams stationed strategically across primary residential and commercial districts.</p>
+</div>
+<!-- Location Chips Grid -->
+<div class="grid grid-cols-2 gap-2" id="service-areas-list">
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Dubai South</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Emaar South</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Expo City</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface leading-tight">Arabian Ranches<br><span class="text-xs text-on-surface-variant">1, 2, and 3</span></span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Villanova</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Studio City</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">JVC (Jumeirah Village)</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Dubai Hills Estate</span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface leading-tight">Skycourt<br><span class="text-xs text-on-surface-variant">(Dubailand)</span></span>
+</div>
+<div class="p-3 rounded-xl bg-surface-container-lowest shadow-sm flex items-center gap-2 interactive-lift border border-outline-variant/15 group">
+<span class="material-symbols-outlined text-primary text-[18px] group-hover:scale-125 transition-transform">location_on</span>
+<span class="font-label-md text-label-md text-on-surface">Al Waha Seriana &amp; Rukan</span>
+</div>
+</div>
+<!-- Extra Coverage Note & Interactive Inquiry -->
+<div class="p-3.5 rounded-xl bg-secondary-container/40 flex items-center justify-between border border-secondary-container">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[22px] group-hover:rotate-45 transition-transform">explore</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-secondary-container">Don't see your district?</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">We serve all Dubai locations on request.</span>
+</div>
+</div>
+<a class="px-3 py-1.5 rounded-lg bg-secondary text-on-secondary font-label-sm text-label-sm shrink-0 active:scale-95 transition-transform shadow-sm btn-shine-effect" href="https://wa.me/971568578302?text=Hi%20JAB%20Cleaning,%20do%20you%20cover%20my%20area?" rel="noopener noreferrer" target="_blank">
+        Check Area
+      </a>
+</div>
+<!-- Free Travel Allowance Notice -->
+<div class="flex items-center gap-2 px-1">
+<span class="material-symbols-outlined text-primary text-[16px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Zero travel fee for all major Dubai metro &amp; gated villa enclaves.</span>
+</div>
+</section>
+<!-- 10. DIRECT LINK PORTAL BANNER -->
+<section class="px-gutter-mobile pt-space-sm pb-space-lg scroll-reveal revealed">
+<div class="p-5 rounded-2xl bg-surface-container-lowest shadow-md flex flex-col gap-4 border border-outline-variant/20">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Fast Track Access
+</span>
+<h3 class="font-headline-sm text-headline-sm text-primary">Manage Bookings &amp; Portals</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Need to configure custom hours, reschedule a clean, or access administrative tools?</p>
+</div>
+<div class="grid grid-cols-2 gap-2 pt-1">
+<a class="p-3 rounded-xl bg-primary-container text-on-primary flex flex-col gap-1 text-left active:scale-95 transition-all interactive-lift shadow-sm" data-path="book-a-cleaning" href="#">
+<span class="material-symbols-outlined text-[24px]">calendar_month</span>
+<span class="font-headline-sm text-label-md">Book System</span>
+<span class="font-body-sm text-[11px] text-on-primary/80">Configure online</span>
+</a>
+<a class="p-3 rounded-xl bg-surface-container-high text-on-surface flex flex-col gap-1 text-left active:scale-95 transition-all interactive-lift shadow-sm hover:bg-surface-container-highest" data-path="staff-login" href="#">
+<span class="material-symbols-outlined text-[24px] text-primary">badge</span>
+<span class="font-headline-sm text-label-md">Staff Login</span>
+<span class="font-body-sm text-[11px] text-on-surface-variant">Duty roster &amp; shifts</span>
+</a>
+</div>
+<a class="p-3 rounded-xl bg-surface-container-low flex items-center justify-between text-on-surface hover:bg-surface-container transition-all active:scale-[0.98] border border-outline-variant/10 group" data-path="admin-portal" href="#">
+<div class="flex items-center gap-2.5">
+<span class="material-symbols-outlined text-secondary text-[20px] group-hover:rotate-12 transition-transform">admin_panel_settings</span>
+<div class="flex flex-col">
+<span class="font-label-md text-label-md">Management Admin Portal</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Client records, billing &amp; pricing configuration</span>
+</div>
+</div>
+<span class="material-symbols-outlined text-[18px] text-on-surface-variant group-hover:translate-x-1 transition-transform">chevron_right</span>
+</a>
+</div>
+</section>
+</div>
+<!-- Micro-Interactivity JavaScript -->
+<script>
+(function() {
+  // 1. Live Instant Estimate Configurator Selector
+  const serviceChips = document.querySelectorAll('.service-chip');
+  const priceDisplay = document.getElementById('quote-display-price');
+  const subDisplay = document.getElementById('quote-display-sub');
+  const unitLabel = document.getElementById('quote-unit-label');
+  const ctaLink = document.getElementById('quote-instant-cta');
+
+  const quoteData = {
+    villa: {
+      price: 'From AED 60 / hr',
+      sub: 'Minimum 3 hours • Full multi-room care',
+      label: 'Villa Maintenance',
+      waText: 'Hello%20JAB%20Cleaning,%20I%20would%20like%20a%20Villa%20cleaning%20quote'
+    },
+    apartment: {
+      price: 'From AED 50 / hr',
+      sub: 'Minimum 2 hours • Microfiber kit included',
+      label: 'Apartment Standard',
+      waText: 'Hello%20JAB%20Cleaning,%20I%20would%20like%20an%20Apartment%20cleaning%20quote'
+    },
+    sofa: {
+      price: 'From AED 45 / seat',
+      sub: 'Per seat • Wet extraction & sanitize',
+      label: 'Upholstery Treatment',
+      waText: 'Hello%20JAB%20Cleaning,%20I%20would%20like%20a%20Sofa%20Sanitization%20quote'
+    },
+    deep: {
+      price: 'Custom Quote',
+      sub: 'Detailed descaling & grout purification',
+      label: 'Deep Sanitization',
+      waText: 'Hello%20JAB%20Cleaning,%20I%20would%20like%20a%20Deep%20Cleaning%20quote'
+    }
+  };
+
+  serviceChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      serviceChips.forEach(c => {
+        c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        c.classList.add('text-on-surface-variant');
+      });
+      chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+      chip.classList.remove('text-on-surface-variant');
+
+      const sType = chip.getAttribute('data-service');
+      const data = quoteData[sType];
+      if (data) {
+        priceDisplay.style.opacity = '0';
+        setTimeout(() => {
+          priceDisplay.textContent = data.price;
+          subDisplay.textContent = data.sub;
+          unitLabel.textContent = data.label;
+          ctaLink.href = 'https://wa.me/971568578302?text=' + data.waText;
+          priceDisplay.style.opacity = '1';
+        }, 120);
+      }
+    });
+  });
+
+  // 2. Interactive Before / After Sofa Slider with Touch Support
+  const container = document.getElementById('sofa-compare-container');
+  const beforeLayer = document.getElementById('sofa-before-layer');
+  const handle = document.getElementById('sofa-slider-handle');
+
+  if (container && beforeLayer && handle) {
+    let isDragging = false;
+
+    function updateSlider(clientX) {
+      const rect = container.getBoundingClientRect();
+      let offsetX = clientX - rect.left;
+      if (offsetX < 0) offsetX = 0;
+      if (offsetX > rect.width) offsetX = rect.width;
+      const percentage = (offsetX / rect.width) * 100;
+      beforeLayer.style.width = percentage + '%';
+      handle.style.left = percentage + '%';
+    }
+
+    const startDrag = (e) => {
+      isDragging = true;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      updateSlider(clientX);
+    };
+
+    const doDrag = (e) => {
+      if (!isDragging) return;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      updateSlider(clientX);
+    };
+
+    const stopDrag = () => {
+      isDragging = false;
+    };
+
+    container.addEventListener('mousedown', startDrag);
+    container.addEventListener('touchstart', startDrag, { passive: true });
+
+    window.addEventListener('mousemove', doDrag);
+    window.addEventListener('touchmove', doDrag, { passive: true });
+
+    window.addEventListener('mouseup', stopDrag);
+    window.addEventListener('touchend', stopDrag);
+  }
+
+  // 3. Gallery Category Tab Switcher micro-interaction
+  const galleryTabs = document.querySelectorAll('.gallery-tab');
+  const galleryCard = document.getElementById('gallery-display-card');
+  const galleryTitle = document.getElementById('gallery-title');
+  const galleryDesc = document.getElementById('gallery-desc');
+  const imgBefore = document.getElementById('gallery-img-before');
+  const imgAfter = document.getElementById('gallery-img-after');
+
+  const galleryData = {
+    kitchen: {
+      title: 'Luxury Kitchen Degreasing',
+      desc: 'Emirates Hills Residence • 4 Hours Detailed Polish',
+      before: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCSvy0s7Z8GP_JVAQRl4b_ImkxZXMixz3rUhcePh-CAYjQeYLY7u7ercKiiaPtCIXAnFrufY8Y7mq3NkVDSO9h-juH33eyIbj2cXMOKfI17lQ50M2SdiP1eP3KPeHB5sxfA75Rn00jUoTiItrhqxyRR1yN6y5f0TCVsFK3iC6ayFiW6q1ZfTV4zLqQjxJS9M2c_WN4BH5EQUzLPP2jOXsgEhC2eumSAsUQBz7wCPAyZMI0xdkJQKrKf',
+      after: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBfJWr60_d0lnya24CIZiO3noXNOlwKAYWbrShgOpTuBnWpjx6_P72jV4aPa-QEe88TbiIEIqz04NDL2VdIaEGuaswGWaXZDbWK_eVNipfU3OwWIGheXgh8FRL5Ikz8aZ1Q_og47Re_U1gmoNsIc0nxoT6bztZPVeK4PAOYqISdjr__M68BURVmWBqt7U149f4pbUKHxBlSrxo6zHofwP7Z65EnR29dSp4C1sup4Lx6qZV78_r9g_5E'
+    },
+    sofa: {
+      title: 'Velvet Sofa Restoration',
+      desc: 'Dubai Marina Luxury Tower • Allergen & Dust Extraction',
+      before: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBYqSH8iN06bREFij3lSKeKwuIqFU9-lNq7p0iYxRZyKTEKilg7TydkW9GwQfNKmSrpXYIVfqzDbLE2Yv-p4DHypu3UQeCFU0TjAbj84glkImyWtX537SI8haNte8cpOqOQvVfcU4ldFzs8OvYcShY08YtFiLCwi5iGJTElnHA0CWpRlOMnwn9Bkm57M0ba1V5PB-bPchVRYWWjcORZ6Y3W6E97UnnuY7BkGfuMkitvN9I_-zTYrJQP',
+      after: 'https://lh3.googleusercontent.com/aida-public/AB6AXuAbCKHYqCHLkd-84x8t1LMB27ozKyvvEShn7iKVac1JcXY2PM3bxWqXcXIOHwDt0V8Z3dcpMqqTEp1uwx8dFctV9QSEmh5b7DpIC7DNKB6JrzALfwaNFnRp4x3nfkKQThNRw96mfU7B5njlQwJGtTe8Tp0XBy7JwVyikjrSuVpQFaMMY-hv3Vpgg7ZgWeDgQnzIBh9spaUE4z_pyQ-ySlBIrHr6t7CUXu_cWrn5a0CtXw1AQVKOQVWL'
+    },
+    deep: {
+      title: 'Deep Villa Sanitization',
+      desc: 'Palm Jumeirah Penthouse • Lime & Dust Removal',
+      before: 'https://lh3.googleusercontent.com/aida-public/AB6AXuCSvy0s7Z8GP_JVAQRl4b_ImkxZXMixz3rUhcePh-CAYjQeYLY7u7ercKiiaPtCIXAnFrufY8Y7mq3NkVDSO9h-juH33eyIbj2cXMOKfI17lQ50M2SdiP1eP3KPeHB5sxfA75Rn00jUoTiItrhqxyRR1yN6y5f0TCVsFK3iC6ayFiW6q1ZfTV4zLqQjxJS9M2c_WN4BH5EQUzLPP2jOXsgEhC2eumSAsUQBz7wCPAyZMI0xdkJQKrKf',
+      after: 'https://lh3.googleusercontent.com/aida-public/AB6AXuBfJWr60_d0lnya24CIZiO3noXNOlwKAYWbrShgOpTuBnWpjx6_P72jV4aPa-QEe88TbiIEIqz04NDL2VdIaEGuaswGWaXZDbWK_eVNipfU3OwWIGheXgh8FRL5Ikz8aZ1Q_og47Re_U1gmoNsIc0nxoT6bztZPVeK4PAOYqISdjr__M68BURVmWBqt7U149f4pbUKHxBlSrxo6zHofwP7Z65EnR29dSp4C1sup4Lx6qZV78_r9g_5E'
+    }
+  };
+
+  galleryTabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      galleryTabs.forEach(t => {
+        t.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+        t.classList.add('bg-surface-container-high', 'text-on-surface-variant');
+      });
+      tab.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+      tab.classList.remove('bg-surface-container-high', 'text-on-surface-variant');
+
+      const cat = tab.getAttribute('data-category');
+      const item = galleryData[cat] || galleryData['kitchen'];
+      
+      galleryCard.style.opacity = '0.3';
+      setTimeout(() => {
+        galleryTitle.textContent = item.title;
+        galleryDesc.textContent = item.desc;
+        imgBefore.src = item.before;
+        imgAfter.src = item.after;
+        galleryCard.style.opacity = '1';
+      }, 150);
+    });
+  });
+
+  // 4. Scroll Reading Progress & Header Glassmorphism Dynamic Transition
+  const progressBar = document.getElementById('scroll-progress-bar');
+  const header = document.getElementById('main-header');
+  window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    if (docHeight > 0 && progressBar) {
+      const scrollPercent = (scrollY / docHeight) * 100;
+      progressBar.style.width = scrollPercent + '%';
+    }
+    if (scrollY > 20) {
+      header.classList.add('shadow-md', 'bg-surface-container-lowest/95');
+    } else {
+      header.classList.remove('shadow-md');
+    }
+  }, { passive: true });
+
+  // 5. Intersection Observer for Scroll Reveal
+  const reveals = document.querySelectorAll('.scroll-reveal');
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('revealed');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    reveals.forEach(el => observer.observe(el));
+  } else {
+    reveals.forEach(el => el.classList.add('revealed'));
+  }
+})();
+</script><footer class="w-full bg-surface-container-low text-on-surface px-gutter-mobile pt-space-xl pb-12 mt-space-xl border-t border-outline-variant/20"><div class="flex flex-col gap-space-lg"><div class="flex flex-col gap-2"><div class="flex items-center gap-2"><img alt="Profile" class="w-7 h-7 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC4qSzPh1nqjDiW6QLGIG4ACx3-IUQ1luf3zX5MwbF8YO-avgnQPrKadQZMwU8Pai74sPoDmpLOBOoHkoDvI0hmXoBk75T5Xi2G0rIbmJs7g5jfbQKWCiaPpMQAFCvAWBzArGxCFEeMrSFCyfMwyA_GIwjxSWCjeqN1Kfv-oOd000DtkR4SfmwnfQPwQb4b4BdJJsffgqN7Ybue4XTW4L5n1-rOpkUXSbGOGXOWk2xa18CsAdOpgwE3OQSLsy1zrips1Q"><span class="font-headline-md text-headline-sm text-primary">JAB Cleaning Services</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">White-glove residential and executive commercial cleaning services across Dubai's finest addresses. Eco-friendly chemistry, vetted specialists, and pristine hospitality standards.</p></div><div class="flex flex-col gap-3"><span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Direct Concierge</span><a class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors active:scale-95" href="tel:+971568578302"><span class="material-symbols-outlined text-[20px] text-primary">call</span><span class="font-body-md text-body-md font-medium">+971 56 857 8302</span></a><a class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors active:scale-95" href="mailto:JABCleaningServiceLLC@proton.me"><span class="material-symbols-outlined text-[20px] text-primary">mail</span><span class="font-body-md text-body-md font-medium truncate"><span class="" style="font-family: InterVariable, system-ui, sans-serif; font-size: 14px;">JABCleaningServiceLLC@proton.me</span></span></a><div class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-[20px] text-primary">location_on</span><span class="font-body-md text-body-md">Dubai, United Arab Emirates</span></div><div class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-[20px] text-primary">schedule</span><span class="font-body-sm text-body-sm">Mon - Sat: 08:00 AM - 06:00 PM</span></div></div><div class="grid grid-cols-2 gap-4 pt-2"><div class="flex flex-col gap-2"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Quick Links</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="services" href="#">Services</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="sofa-cleaning" href="#">Sofa Sanitization</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="pricing" href="#">Dubai Pricing</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="service-areas" href="#">Service Areas</a></div><div class="flex flex-col gap-2"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Organization</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="about-us" href="#">About Us</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="reviews" href="#">Client Reviews</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="staff-login" href="#">Staff Portal</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary transition-colors" data-path="admin-portal" href="#">Admin Access</a></div></div><div class="pt-4 flex flex-col gap-1 border-t border-outline-variant/10"><p class="font-label-sm text-label-sm text-on-surface-variant/70">© 2025 JAB Cleaning Services LLC. Dubai, UAE. All Rights Reserved.</p></div></div></footer></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.08)] border-t border-outline-variant/15"><div class="h-20 px-gutter-mobile flex items-center justify-between gap-space-sm"><a class="flex-1 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center gap-2 font-label-md text-label-md shadow-md active:scale-95 transition-all btn-shine-effect floating-cta-pulse" href="https://wa.me/971568578302" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[22px]">chat</span><span class="font-semibold tracking-wide">WhatsApp</span><span class="w-2 h-2 rounded-full bg-white animate-ping"></span></a><a class="flex-1 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-2 font-label-md text-label-md shadow-md active:scale-95 transition-all btn-shine-effect interactive-lift" data-path="book-a-cleaning" href="#"><span class="material-symbols-outlined text-[22px]">event_available</span><span class="font-semibold tracking-wide">Book Now</span></a></div></nav><script>(function(){const toggleBtn=document.getElementById('drawer-toggle-btn');const closeBtn=document.getElementById('drawer-close-btn');const drawer=document.getElementById('mobile-drawer');const overlay=document.getElementById('menu-overlay');function openDrawer(){if(drawer&&overlay){drawer.classList.remove('-translate-x-full');overlay.classList.remove('opacity-0','pointer-events-none');}}function closeDrawer(){if(drawer&&overlay){drawer.classList.add('-translate-x-full');overlay.classList.add('opacity-0','pointer-events-none');}}if(toggleBtn)toggleBtn.addEventListener('click',openDrawer);if(closeBtn)closeBtn.addEventListener('click',closeDrawer);if(overlay)overlay.addEventListener('click',closeDrawer);})();</script>
+
+
+</body></html>

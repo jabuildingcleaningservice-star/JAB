@@ -1,0 +1,652 @@
+<!DOCTYPE html><html class="h-full" lang="en" style=""><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_tab" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary":"#745a37","on-primary":"#ffffff","tertiary-container":"#005b3d","surface-variant":"#d8e3fb","primary-container":"#0f5a47","outline-variant":"#bfc9c3","inverse-primary":"#90d4bc","surface-container-high":"#dee8ff","primary":"#004132","on-tertiary":"#ffffff","secondary-fixed-dim":"#e3c196","on-background":"#111c2d","on-error":"#ffffff","outline":"#6f7974","primary-fixed-dim":"#90d4bc","surface-dim":"#cfdaf2","on-secondary":"#ffffff","on-primary-container":"#8ccfb7","on-secondary-fixed":"#291800","tertiary-fixed-dim":"#4edea3","on-surface":"#111c2d","on-primary-fixed-variant":"#00513f","on-tertiary-fixed":"#002113","secondary-fixed":"#ffddb4","surface-bright":"#f9f9ff","surface-tint":"#256956","surface":"#f9f9ff","on-primary-fixed":"#002118","inverse-on-surface":"#ecf1ff","error":"#ba1a1a","on-surface-variant":"#3f4945","on-secondary-fixed-variant":"#5a4222","on-error-container":"#93000a","surface-container-low":"#f0f3ff","surface-container-lowest":"#ffffff","on-tertiary-container":"#47d99e","surface-container-highest":"#d8e3fb","secondary-container":"#fedaad","tertiary":"#00412b","primary-fixed":"#acf1d7","on-secondary-container":"#785e3b","error-container":"#ffdad6","background":"#f9f9ff","on-tertiary-fixed-variant":"#005236","tertiary-fixed":"#6ffbbe","surface-container":"#e7eeff","inverse-surface":"#263143"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.5rem","margin":"3rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-md":"1rem","space-xl":"2.5rem","margin-mobile":"1.25rem"},fontFamily:{"body-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-lg-mobile":["Noto Serif"],"body-md":["Plus Jakarta Sans"],"display-lg":["Noto Serif"],"body-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Noto Serif"],"headline-lg":["Noto Serif"],"title-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Noto Serif"]},fontSize:{"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"700"}],"headline-md":["26px",{"lineHeight":"34px","fontWeight":"500"}],"headline-lg":["38px",{"lineHeight":"46px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-md":["17px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen relative"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-space-sm min-w-0"><button aria-label="Open Menu" class="w-11 h-11 flex items-center justify-center text-primary active:scale-95 transition-transform" id="drawer-toggle-btn"><span class="material-symbols-outlined text-[26px]">menu</span></button><a class="flex items-center gap-2 min-w-0" data-path="home" href="#"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1WxJixjKiL9i4DzT6J4UlEjleTSsk5gpfi7f2t9bhx33jzChxbfoxpms5RdqM7R4qYCR724HE2zd-qj1uR7fjELaL65E_8nbjuexWdtmGor8adZRKBXm_Ff8W_uR6YPzzu2ZShTOKGxfXPbZ3X-dl2kPjG4gp4gv7Qvoj-AfcqVLgf9WKmkEpETq13-1bZegmMmeMQEkQPLLH5XqFrHqC7KlGlQ-BE14KkOFjB6p24mMV_K-WCNZo9ro8C24xhB7gz4Bg5jeBkBtg"><div class="flex flex-col truncate"><span class="font-headline-md text-headline-sm text-primary leading-tight truncate tracking-tight">JAB</span><span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary -mt-1">Dubai</span></div></a></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="WhatsApp Concierge" class="w-11 h-11 rounded-full bg-[#25D366]/10 text-[#075E54] flex items-center justify-center hover:bg-[#25D366]/20 active:scale-95 transition-all" href="https://wa.me/971568578302" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[22px]">chat</span></a><a class="h-10 px-3.5 bg-primary text-on-primary rounded-xl flex items-center justify-center font-label-md text-label-md shadow-sm active:scale-95 transition-all" data-path="book-a-cleaning" href="#"><span class="truncate">Book Now</span></a></div></div></header><div class="fixed inset-0 bg-inverse-surface/40 backdrop-blur-sm z-50 transition-opacity duration-300 opacity-0 pointer-events-none" id="menu-overlay"></div><aside class="fixed top-0 left-0 bottom-0 w-[84%] max-w-[340px] bg-surface-container-lowest z-50 -translate-x-full transition-transform duration-300 ease-out flex flex-col justify-between shadow-2xl" id="mobile-drawer"><div class="flex flex-col h-full overflow-y-auto"><div class="h-16 px-gutter-mobile flex items-center justify-between bg-surface-container-low"><div class="flex items-center gap-2"><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1WxJixjKiL9i4DzT6J4UlEjleTSsk5gpfi7f2t9bhx33jzChxbfoxpms5RdqM7R4qYCR724HE2zd-qj1uR7fjELaL65E_8nbjuexWdtmGor8adZRKBXm_Ff8W_uR6YPzzu2ZShTOKGxfXPbZ3X-dl2kPjG4gp4gv7Qvoj-AfcqVLgf9WKmkEpETq13-1bZegmMmeMQEkQPLLH5XqFrHqC7KlGlQ-BE14KkOFjB6p24mMV_K-WCNZo9ro8C24xhB7gz4Bg5jeBkBtg"><span class="font-headline-md text-headline-sm text-primary tracking-tight">JAB Cleaning</span></div><button aria-label="Close Menu" class="w-11 h-11 flex items-center justify-center text-on-surface-variant" id="drawer-close-btn"><span class="material-symbols-outlined text-[24px]">close</span></button></div><div class="p-gutter-mobile flex flex-col gap-space-xs"><div class="px-3 py-2 text-label-sm font-label-sm uppercase tracking-wider text-secondary">Navigation</div><nav class="flex flex-col gap-1" data-active-classes="bg-primary-container text-on-primary font-semibold"><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="home" href="#"><span class="material-symbols-outlined text-[20px] text-primary">home</span><span class="font-body-md text-body-md">Home</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="services" href="#"><span class="material-symbols-outlined text-[20px] text-primary">cleaning_services</span><span class="font-body-md text-body-md">Services</span></a><a aria-current="page" class="flex items-center gap-3 px-3.5 h-11 rounded-xl transition-colors bg-primary-container text-on-primary font-semibold" data-path="sofa-cleaning" href="#"><span class="material-symbols-outlined text-[20px] text-primary">chair</span><span class="font-body-md text-body-md">Sofa Cleaning</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="pricing" href="#"><span class="material-symbols-outlined text-[20px] text-primary">payments</span><span class="font-body-md text-body-md">Pricing</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="book-a-cleaning" href="#"><span class="material-symbols-outlined text-[20px] text-primary">calendar_month</span><span class="font-body-md text-body-md">Book a Cleaning</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="service-areas" href="#"><span class="material-symbols-outlined text-[20px] text-primary">map</span><span class="font-body-md text-body-md">Service Areas</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="reviews" href="#"><span class="material-symbols-outlined text-[20px] text-primary">star</span><span class="font-body-md text-body-md">Reviews</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface hover:bg-surface-container transition-colors" data-path="about-us" href="#"><span class="material-symbols-outlined text-[20px] text-primary">shield_with_heart</span><span class="font-body-md text-body-md">About Us</span></a></nav><div class="my-2 mx-3 h-[1px] bg-outline-variant/30"></div><div class="px-3 py-1 text-label-sm font-label-sm uppercase tracking-wider text-secondary">Portals</div><div class="flex flex-col gap-1"><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors" data-path="staff-login" href="#"><span class="material-symbols-outlined text-[20px]">badge</span><span class="font-body-sm text-body-sm">Staff Login</span></a><a class="flex items-center gap-3 px-3.5 h-11 rounded-xl text-on-surface-variant hover:bg-surface-container transition-colors" data-path="admin-portal" href="#"><span class="material-symbols-outlined text-[20px]">admin_panel_settings</span><span class="font-body-sm text-body-sm">Admin Portal</span></a></div><div class="mt-4 p-4 rounded-xl bg-secondary-container/40 flex flex-col gap-2"><span class="font-label-md text-label-md text-on-secondary-container">Direct WhatsApp Booking</span><span class="font-body-sm text-body-sm text-on-surface-variant">Instant quotes for Dubai Villas &amp; Penthouses.</span><a class="mt-1 h-11 rounded-lg bg-[#25D366] text-white flex items-center justify-center gap-2 font-label-md text-label-md shadow-sm" href="https://wa.me/971568578302" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[20px]">chat</span><span class="">WhatsApp: +971 56 857 8302</span></a></div></div></div></aside><main class="flex-1 flex flex-col relative w-full pt-16 pb-28 bg-surface"><div class="flex flex-col w-full">
+<!-- Hero Section -->
+<section class="relative w-full px-gutter-mobile pt-4 pb-6 overflow-hidden">
+<div class="w-full rounded-2xl bg-surface-container-low shadow-sm p-5 relative overflow-hidden flex flex-col gap-4">
+<div class="absolute -right-10 -top-10 w-44 h-44 rounded-full bg-secondary-fixed/30 blur-2xl pointer-events-none"></div>
+<div class="absolute -left-10 -bottom-10 w-40 h-40 rounded-full bg-primary-fixed/20 blur-2xl pointer-events-none"></div>
+<div class="flex items-center gap-2">
+<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm uppercase tracking-wider">
+<span class="material-symbols-outlined text-[14px]">verified</span>
+          Dubai Specialized Upholstery Care
+        </span>
+</div>
+<div class="flex flex-col gap-2">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary tracking-tight">
+          Bring Your Sofa Back to Life
+        </h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Deep-extraction steam &amp; shampoo cleaning for luxury sofas, lounges, and upholstery in Dubai. Eradicate desert dust, spills, and allergens with zero fabric damage.
+        </p>
+</div>
+<!-- Hero Visual Card -->
+<div class="relative w-full h-52 rounded-xl overflow-hidden shadow-md">
+<img class="w-full h-full object-cover" data-alt="Close up high-end interior photography of a luxurious deep-cleaned beige Italian linen sofa in an upscale sunlit Dubai Marina penthouse, natural warm morning daylight highlighting crisp pristine weave texture with organic bronze accents and serene greenery" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDsNvvzcssQinIabYBLzROguyN6v5JG35In8fSCnZaO_J_LTaHdzlx38fbVK6NvY1RIyC1pwfWfMQ095-BcTnTq40lOjoXujH775IHqGylaVSFF5h_njE4cF2dNO9WE4gtfhuGroJtKua5kjLwY6dZeAANHdNy13TtHvz8koYSZtnYKaDqtFWlY1bTsZdj34qC1hxYt_2iHzrv5y7c17Cz9NHsGD0PO-d4X-9I79DgG3VNsEYcGisk0">
+<div class="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent"></div>
+<div class="absolute bottom-3 left-3 right-3 flex items-center justify-between text-on-primary">
+<div class="flex items-center gap-2">
+<span class="w-8 h-8 rounded-full bg-on-primary/20 backdrop-blur-md flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">spa</span>
+</span>
+<div class="flex flex-col">
+<span class="font-title-md text-title-md leading-none">White-Glove Sanitized</span>
+<span class="font-label-sm text-label-sm text-on-primary/80">Safe for infants, silk &amp; pets</span>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-lg bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-sm text-label-sm uppercase tracking-wider font-semibold">
+            99.8% Allergen Free
+          </span>
+</div>
+</div>
+<!-- Quick Dual CTA -->
+<div class="flex flex-col gap-2.5 pt-1">
+<a class="w-full h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-2 font-label-md text-label-md shadow-md active:scale-[0.99] transition-all" href="#quick-booking">
+<span class="material-symbols-outlined text-[20px]">calendar_month</span>
+<span class="">Book Sofa Cleaning Now</span>
+</a>
+<a class="w-full h-12 rounded-xl bg-secondary text-on-secondary flex items-center justify-center gap-2 font-label-md text-label-md shadow-sm active:scale-[0.99] transition-all" href="https://wa.me/971568578302?text=Hello%20JAB%20Cleaning%2C%20I%20would%20like%20to%20send%20a%20photo%20of%20my%20sofa%20for%20an%20instant%20cleaning%20quote." rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[20px]">photo_camera</span>
+<span class="">Send Sofa Photo on WhatsApp</span>
+</a>
+</div>
+<!-- Fast Trust Stats -->
+<div class="grid grid-cols-3 gap-2 pt-2 text-center">
+<div class="p-2.5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center">
+<span class="font-headline-sm text-headline-sm text-primary">2-3h</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Rapid Dry Tech</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center">
+<span class="font-headline-sm text-headline-sm text-primary">4,800+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Sofas Cleaned</span>
+</div>
+<div class="p-2.5 rounded-xl bg-surface-container-lowest shadow-sm flex flex-col items-center">
+<span class="font-headline-sm text-headline-sm text-primary">100%</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Eco Bio-Safe</span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 2: What We Remove & Clean -->
+<section class="w-full px-gutter-mobile py-4 flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-semibold">Specialized UAE Extraction</span>
+<h2 class="font-headline-md text-headline-md text-primary">What We Target &amp; Completely Remove</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dubai climate challenges fabrics through fine sand drafts, humidity, and constant AC cycling. Our industrial extraction penetrates fibers to the core.</p>
+</div>
+<div class="grid grid-cols-2 gap-2.5">
+<!-- Item 1 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-secondary-container/60 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">grain</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Desert Dust &amp; Deep Sand</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Eradicates dense silt trapped beneath cushions from Shamal sandstorms.</p>
+</div>
+</div>
+<!-- Item 2 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-error-container/60 text-error flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">local_cafe</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Tea, Karak, Coffee &amp; Juice</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Targeted enzyme solvents break down tough tannin and grease stains.</p>
+</div>
+</div>
+<!-- Item 3 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed/40 text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">pets</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Pet Dander &amp; Odors</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Sub-surface deodorization neutralizing organic scents without harsh masking.</p>
+</div>
+</div>
+<!-- Item 4 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high text-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">water_drop</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Body Oils &amp; Grease</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Dissolves dark headrest and armrest residue accumulated from daily lounge use.</p>
+</div>
+</div>
+<!-- Item 5 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed/60 text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">coronavirus</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Dust Mites &amp; Allergens</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">High-heat steam vapor sanitization neutralizes microscopic respiratory irritants.</p>
+</div>
+</div>
+<!-- Item 6 -->
+<div class="p-3.5 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed/50 text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">auto_fix_high</span>
+</div>
+<div class="flex flex-col">
+<h3 class="font-title-md text-title-md text-on-surface leading-snug">Fiber Rejuvenation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">pH-balanced conditioners restore original plush pile and rich color tone.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 3: Fabrics We Specialize In -->
+<section class="w-full px-gutter-mobile py-4 flex flex-col gap-3">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-semibold">Bespoke Fabric Care</span>
+<h2 class="font-headline-md text-headline-md text-primary">Materials We Master</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Every weave reacts differently. Our certified technicians test dye stability and texture beforehand.</p>
+</div>
+<!-- Fabric Carousel Cards -->
+<div class="flex flex-col gap-3">
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center gap-3.5">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Macro texture shot of premium Belgian woven linen sofa fabric in ivory white and sandy beige tones, elegant clean luxury interior background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCz3ovuA0g0MWnXPgS8xkoGjq8g9QAcZGczxiU7NFfrwqlGgFAB7IAc1Xg_dGS5wAqSrZ3dvFblSFXjOgWXqDjIs8Rit9nRj5oY4QmvB3qMQ3RJyiznNl22z1tuduJmDdRdTRgOmq8NHUfmaKcRvzgLaOqsNgOAUTvmKbt8PZJfasy-MsNxC0kRkaOwtXSsnnJh9AiKYbZFURumPsZj6K8G41Z9jgA83q7Hfu2lvYingu-_I5R_U0UX">
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Linen &amp; Cotton Weaves</h3>
+<span class="text-secondary font-label-sm text-label-sm bg-secondary-container/40 px-2 py-0.5 rounded">Low Moisture</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Gentle micro-misting avoids water rings, shrinkages, or fiber distortion in delicate raw linens.</p>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center gap-3.5">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Close up texture of lush emerald green and navy velvet upholstery fabric with rich soft sheen and flawless nap grooming" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBAuwgAf4NjI03U1gFnfN7OWNVTsUZb326YArkZvFbPAHNjfM9KA7_kOJnHJE73aAUtnc9xFlE8iACvKALP42ORcXbYHVjStioh205vUpWA6OWiChSKBn1KgJrBKZdIhnmme_5Q336XsCzMNTWrau10dB4z6LImietpxVO2ZEgWTSEKUYsgCYaj2w839Y-In-UhdtBdC38rgRv3V6tCrWDHnBiaLTaaJdab5Z1jq7oKTUlHN8rpSP11">
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Velvet, Suede &amp; Chenille</h3>
+<span class="text-primary font-label-sm text-label-sm bg-primary-fixed/30 px-2 py-0.5 rounded">Nap Groomed</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Specialized velvet combs realign crushed pile while deep steam lifts embedded grime.</p>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center gap-3.5">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="High detail photo of rich cognac brown Italian leather armchair with subtle grain and nourished supple luster finish" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ4ExmxSCFyVdhfshGydRT0gYyYG2YpykS9IiW728p5hFHrvkIYUQTskw0hNhXfJJz0kUHY5LMNQWqRkn1_dxZdTCMEejfb_fxVvwKn4ee__o8mi-iHQHXfBRmus7IJT8CuJSvUgJ8zP3MVDmQRUqx5WVSUGYKlO1-GxB6KhAejhFpSc6VjAkEdnSqr3MzmzYY98oUJAkVQxFSx1LSfGTCfpaAFbbTVnbBDv4OJcai0HTJGvOEMOr7">
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Genuine &amp; Aniline Leather</h3>
+<span class="text-secondary font-label-sm text-label-sm bg-secondary-container/40 px-2 py-0.5 rounded">Conditioned</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">Hydrating beeswax &amp; lanolin restorative balms to prevent sun drying and premature creasing.</p>
+</div>
+</div>
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex items-center gap-3.5">
+<div class="w-16 h-16 rounded-xl overflow-hidden shrink-0 bg-surface-container">
+<img class="w-full h-full object-cover" data-alt="Modern architectural curved modular sectional sofa in minimalist light taupe microfiber fabric inside a luxury Dubai villa" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCxMBHtNTAkUl-gswvYu05WVAcDTVkYBGB9myB4Sltob0r1VZ-lXPdvpnrmGiE66xl7WTN0frhpH_QUetq08r0fWiuzlhs5gmFxq-EOhQiRrTRgaAaedf-cNrtTZFknWc0CdXm6U6baWxzBfQFlB0G7fg3pu3jasm5SJW7mLxDd9kB6GWdcrzN0Dnne3s_I2jH7KhzG87IzJkvw0f3xed16I_fNM9uUhb_2S45RtUANlFaWLra3YEJs">
+</div>
+<div class="flex flex-col min-w-0">
+<div class="flex items-center justify-between">
+<h3 class="font-title-md text-title-md text-on-surface">Luxury Designer Modulars</h3>
+<span class="text-primary font-label-sm text-label-sm bg-primary-fixed/30 px-2 py-0.5 rounded">Full Detach</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 mt-0.5">B&amp;B Italia, Minotti, Roche Bobois &amp; Natuzzi precision care with seam-by-seam extraction.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 4: Interactive Before & After Showcase -->
+<section class="w-full px-gutter-mobile py-4 flex flex-col gap-3">
+<div class="flex items-center justify-between">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-semibold">Proven Results</span>
+<h2 class="font-headline-md text-headline-md text-primary">Before &amp; After Showcase</h2>
+</div>
+<span class="font-label-sm text-label-sm px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed font-semibold">Slide to inspect</span>
+</div>
+<!-- Interactive Comparison Widget -->
+<div class="w-full rounded-2xl bg-surface-container-lowest p-3 shadow-md flex flex-col gap-3">
+<!-- Tabs for B/A presets -->
+<div class="flex items-center gap-1.5 p-1 rounded-xl bg-surface-container overflow-x-auto" id="ba-presets">
+<button class="ba-tab-btn flex-1 py-1.5 px-3 rounded-lg text-center font-label-md text-label-md bg-primary text-on-primary shadow-sm transition-all whitespace-nowrap" data-scenario="coffee" type="button">
+          Coffee &amp; Juice
+        </button>
+<button class="ba-tab-btn flex-1 py-1.5 px-3 rounded-lg text-center font-label-md text-label-md text-on-surface-variant transition-all whitespace-nowrap" data-scenario="dust" type="button">
+          Desert Sand
+        </button>
+<button class="ba-tab-btn flex-1 py-1.5 px-3 rounded-lg text-center font-label-md text-label-md text-on-surface-variant transition-all whitespace-nowrap" data-scenario="leather" type="button">
+          Leather Lounge
+        </button>
+</div>
+<!-- Slider Container -->
+<div class="relative w-full h-64 rounded-xl overflow-hidden select-none bg-surface-container" id="slider-box">
+<!-- AFTER image (Underneath) -->
+<img class="absolute inset-0 w-full h-full object-cover" data-alt="Pristine spotless beige linen sectional sofa cushion completely clean and bright, restored to perfection after deep hot water extraction cleaning" id="after-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD_-rEfkgthf3CA6NavFztTz5DrUAR9niIEm5BLYO5BBR41xbUxsiA6-Ltt7gXgrnhMl4CN8dm-ziW9zn9Sb7DmwznyxXvF0-3XLO5JHPANmR6vQv-DP42RqY8nrfnhHjZG2gR3I3S0IakQI3wFQnqQyTLZfU9WrJgBiWwh0fzoP6W3gybmwdAWAO50N4tWmrkW-Dj9DoUCEnPk_GZ9xCbArodNa9snnLmTsnjil1GYFFKuEGlxj_1u">
+<span class="absolute bottom-3 right-3 px-2 py-0.5 rounded bg-primary text-on-primary font-label-sm text-label-sm uppercase tracking-wider font-semibold z-10">After JAB</span>
+<!-- BEFORE image (Clipped on top) -->
+<div class="absolute inset-y-0 left-0 overflow-hidden w-1/2" id="before-wrapper">
+<img class="absolute inset-y-0 left-0 max-w-none w-full h-full object-cover" data-alt="Soiled beige linen sofa cushion heavily stained with dark tea, dried coffee spills and dust accumulation before upholstery cleaning treatment" id="before-img" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAqNbhdirfDycIo_f-1gUsARMTn3YHNxnLZ5hCctgA8yyfCp-0s8wnD7HD8i6o5MPQvBUc22T6pHggROLbmRCXWE6Ed4XjEwk4KJruyODEg-b0c8_gLfKlhZReGRmqsRk_VmkzTo2aADAcL1IXVztOn0fhd_hk0e4Gm88a85Rq3LPrFTF2RKxJOWC-oHH2wuGAdINm2KaM0e4NdlfDGYV7k_rQayquwYg08W7WUNqWBVVwCYLL3vdzS" style="width: 100%; min-width: 100%;">
+<span class="absolute bottom-3 left-3 px-2 py-0.5 rounded bg-surface-container-highest/90 text-on-surface font-label-sm text-label-sm uppercase tracking-wider font-semibold z-10">Before</span>
+</div>
+<!-- Slider Bar -->
+<div class="absolute inset-y-0 left-1/2 w-0.5 bg-surface-container-lowest cursor-ew-resize -translate-x-1/2 flex items-center justify-center z-20" id="slider-handle">
+<div class="w-8 h-8 rounded-full bg-surface-container-lowest text-primary shadow-lg flex items-center justify-center">
+<span class="material-symbols-outlined text-[18px]">unfold_more</span>
+</div>
+</div>
+</div>
+<div class="flex items-center justify-between px-1">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[20px]">check_circle</span>
+<span class="font-body-sm text-body-sm text-on-surface font-medium" id="ba-caption">Beige Linen Sectional: Dark Coffee &amp; Fruit Stains</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary font-semibold">Downtown Dubai Villa</span>
+</div>
+</div>
+</section>
+<!-- Section 5: The JAB 5-Step Revitalization Process -->
+<section class="w-full px-gutter-mobile py-4 flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-semibold">The Gold Standard Protocol</span>
+<h2 class="font-headline-md text-headline-md text-primary">5-Step Revitalization Process</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Hospital-grade clean. No shortcuts, no abrasive chemicals that compromise warranty.</p>
+</div>
+<div class="flex flex-col gap-3 relative">
+<!-- Vertical indicator line handled visually via cards -->
+<!-- Step 1 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex gap-3.5 relative">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label-md text-label-md font-bold">1</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-md text-title-md text-on-surface">High-Power HEPA Dry Vacuuming</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">We dismantle removable cushions and use medical-grade HEPA suction to extract fine desert grit from every seam, fold, and undercarriage.</p>
+<span class="mt-1 inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">done</span> Removes 95% of loose dry particles
+          </span>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex gap-3.5 relative">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label-md text-label-md font-bold">2</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-md text-title-md text-on-surface">Bio-Enzyme Pre-Spray &amp; Spot Target</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Application of warm botanical detergents tailored to your specific fabric pH to emulsify embedded food sugars, dairy, oils, and makeup.</p>
+<span class="mt-1 inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">eco</span> Child &amp; Pet Non-Toxic Formula
+          </span>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex gap-3.5 relative">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label-md text-label-md font-bold">3</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-md text-title-md text-on-surface">Gentle Horsehair Agitation</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Soft mechanical rotary brushes gently massage the chemistry into the upholstery fibers, lifting suspended dirt without fraying threads.</p>
+<span class="mt-1 inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">shield</span> Zero Abrasion Guaranteed
+          </span>
+</div>
+</div>
+<!-- Step 4 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex gap-3.5 relative">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label-md text-label-md font-bold">4</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-md text-title-md text-on-surface">Hot Water High-Lift Extraction</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Dual-motor Italian injection-extraction machines shoot sanitized 85°C steam-water mix and immediately vacuum it back with 90% extraction rate.</p>
+<span class="mt-1 inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">water_drop</span> Residue-free sanitized rinse
+          </span>
+</div>
+</div>
+<!-- Step 5 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex gap-3.5 relative">
+<div class="w-9 h-9 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 font-label-md text-label-md font-bold">5</div>
+<div class="flex flex-col gap-1">
+<h3 class="font-title-md text-title-md text-on-surface">Rapid Deodorization &amp; Fiber Shield</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Application of fresh linen natural essence, turbo air blowers for fast drying, and optional Scotchgard hydrophobic protective sealant.</p>
+<span class="mt-1 inline-flex items-center gap-1 font-label-sm text-label-sm text-secondary font-semibold">
+<span class="material-symbols-outlined text-[14px]">timer</span> Ready to lounge in ~2.5 hours
+          </span>
+</div>
+</div>
+</div>
+</section>
+<!-- Section 6: Transparent Sofa Pricing Guide -->
+<section class="w-full px-gutter-mobile py-4 flex flex-col gap-4">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-semibold">Transparent UAE Rates</span>
+<h2 class="font-headline-md text-headline-md text-primary">Dubai Sofa Cleaning Pricing</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">No hidden transport fees across Dubai. All treatments include stain pre-spotting and full sanitization.</p>
+</div>
+<!-- Pricing Grid -->
+<div class="grid grid-cols-2 gap-3">
+<!-- Tier 1 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-1">
+<span class="material-symbols-outlined text-secondary text-[24px]">chair</span>
+<h3 class="font-title-md text-title-md text-on-surface">Armchair</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">1-Seater Lounge</p>
+</div>
+<div class="pt-3">
+<div class="flex items-baseline gap-1">
+<span class="font-label-sm text-label-sm text-secondary">AED</span>
+<span class="font-headline-md text-headline-md text-primary">45</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Per armchair</span>
+</div>
+</div>
+<!-- Tier 2 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-1">
+<span class="material-symbols-outlined text-secondary text-[24px]">weekend</span>
+<h3 class="font-title-md text-title-md text-on-surface">2-3 Seater</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Standard Couch</p>
+</div>
+<div class="pt-3">
+<div class="flex items-baseline gap-1">
+<span class="font-label-sm text-label-sm text-secondary">AED 90\135</span>
+<span class="font-headline-md text-headline-md text-primary"><br></span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Full deep shampoo</span>
+</div>
+</div>
+<!-- Tier 3 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between relative overflow-hidden">
+<div class="absolute top-2 right-2 px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-sm text-label-sm font-bold uppercase">Popular</div>
+<div class="flex flex-col gap-1">
+<span class="material-symbols-outlined text-secondary text-[24px]">living</span>
+<h3 class="font-title-md text-title-md text-on-surface">L-Shape Sectional</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">4-6 Seater Lounge</p>
+</div>
+<div class="pt-3">
+<div class="flex items-baseline gap-1">
+<span class="font-label-sm text-label-sm text-secondary">AED</span>
+<span class="font-headline-md text-headline-md text-primary">279</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Includes all cushions</span>
+</div>
+</div>
+<!-- Tier 4 -->
+<div class="p-4 rounded-2xl bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div class="flex flex-col gap-1">
+<span class="material-symbols-outlined text-secondary text-[24px]">chair_alt</span>
+<h3 class="font-title-md text-title-md text-on-surface">Dining Chairs</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Upholstered Seating</p>
+</div>
+<div class="pt-3">
+<div class="flex items-baseline gap-1">
+<span class="font-label-sm text-label-sm text-secondary">AED</span>
+<span class="font-headline-md text-headline-md text-primary">25</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Per chair (Min 4)</span>
+</div>
+</div>
+</div>
+<!-- WhatsApp Rapid Quote Callout -->
+<div class="p-4 rounded-2xl bg-secondary-container/30 flex flex-col gap-2.5">
+<div class="flex items-center gap-2 text-on-secondary-container">
+<span class="material-symbols-outlined text-[22px] text-secondary">camera_alt</span>
+<span class="font-title-md text-title-md font-semibold">Have a Unique or Oversized Sofa?</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">
+        Send a photo on WhatsApp. Our concierge calculates exact sofa square footage and returns a guaranteed fixed quote in under 5 minutes!
+      </p>
+<a class="h-11 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-2 font-label-md text-label-md shadow-sm active:scale-95 transition-all" href="https://wa.me/971568578302?text=Hello%20JAB%20Cleaning%2C%20I%20have%20an%20oversized%2Fcustom%20sofa%20and%20would%20like%20a%20quote." rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span>
+<span class="">Send WhatsApp Photo for 5-Min Quote</span>
+</a>
+</div>
+</section>
+<!-- Section 7: Instant Sofa Booking Widget -->
+<section class="w-full px-gutter-mobile py-4 flex flex-col gap-3" id="quick-booking">
+<div class="flex flex-col gap-1">
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-widest font-semibold">Reserve Your Slot</span>
+<h2 class="font-headline-md text-headline-md text-primary">Book Your Sofa Revitalization</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Select sofa type and preferred time. Pay cash or card only after satisfaction.</p>
+</div>
+<form class="p-5 rounded-2xl bg-surface-container-lowest shadow-md flex flex-col gap-4" id="sofa-booking-form">
+<!-- 1. Sofa Type Selection -->
+<div class="flex flex-col gap-2">
+<label class="font-label-md text-label-md text-on-surface font-semibold">1. Select Sofa Configuration</label>
+<div class="grid grid-cols-2 gap-2" id="sofa-selection-group">
+<button class="sofa-chip p-3 rounded-xl bg-surface-container text-left flex flex-col transition-all active:scale-95" data-price="79" data-val="1-seater" type="button">
+<span class="font-label-md text-label-md text-on-surface font-semibold">1-Seater Chair</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">AED 79</span>
+</button>
+<button class="sofa-chip p-3 rounded-xl bg-primary text-on-primary text-left flex flex-col transition-all active:scale-95 shadow-sm" data-price="179" data-val="2-3-seater" type="button">
+<span class="font-label-md text-label-md font-semibold">2-3 Seater Sofa</span>
+<span class="font-body-sm text-body-sm text-primary-fixed-dim font-medium">AED 179</span>
+</button>
+<button class="sofa-chip p-3 rounded-xl bg-surface-container text-left flex flex-col transition-all active:scale-95" data-price="279" data-val="l-shape" type="button">
+<span class="font-label-md text-label-md text-on-surface font-semibold">L-Shape / Sectional</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">AED 279</span>
+</button>
+<button class="sofa-chip p-3 rounded-xl bg-surface-container text-left flex flex-col transition-all active:scale-95" data-price="399" data-val="u-shape" type="button">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Large U-Shape</span>
+<span class="font-body-sm text-body-sm text-secondary font-medium">AED 399</span>
+</button>
+</div>
+</div>
+<!-- 2. Add-on Treatments -->
+<div class="flex flex-col gap-2">
+
+<div class="flex flex-col gap-2">
+
+
+</div>
+</div>
+<!-- 3. Dubai Location & Date -->
+<div class="flex flex-col gap-3">
+
+<div class="flex flex-col gap-2">
+
+
+
+</div>
+</div>
+<!-- Live Estimated Total Bar -->
+
+<!-- Submit CTA Button -->
+<button class="w-full h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-2 font-label-md text-label-md shadow-md active:scale-[0.99] transition-all" type="submit">
+<span class="material-symbols-outlined text-[20px]">check_circle</span>
+<span class="">Confirm Booking &amp; Dispatch Team</span>
+</button>
+<div class="flex items-center justify-center gap-1.5 text-center">
+<span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Pay after cleaning is inspected. 100% Satisfaction Guarantee.</span>
+</div>
+</form>
+<!-- Success Confirmation State (Hidden by default) -->
+<div class="hidden p-5 rounded-2xl bg-primary text-on-primary shadow-xl flex flex-col items-center text-center gap-3" id="booking-success-modal">
+<div class="w-12 h-12 rounded-full bg-on-primary/20 flex items-center justify-center">
+<span class="material-symbols-outlined text-[28px] text-on-primary">celebration</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-primary">Booking Confirmed!</h3>
+<p class="font-body-sm text-body-sm text-on-primary/90">Our upholstery team has reserved your appointment. We have sent confirmation to your WhatsApp with team vehicle ETA.</p>
+<a class="h-10 px-4 rounded-xl bg-surface-container-lowest text-primary font-label-md text-label-md flex items-center justify-center gap-2" href="https://wa.me/971568578302" rel="noopener noreferrer" target="_blank">
+<span class="">Chat with Lead Specialist</span>
+</a>
+</div>
+</section>
+<!-- Section 8: FAQ & Client Reassurance -->
+<section class="w-full px-gutter-mobile py-4 flex flex-col gap-3">
+<h2 class="font-headline-md text-headline-md text-primary">Frequently Asked Questions</h2>
+<div class="flex flex-col gap-2.5">
+<details class="group p-4 rounded-2xl bg-surface-container-lowest shadow-sm [&amp;_summary::-webkit-details-marker]:hidden cursor-pointer">
+<summary class="flex items-center justify-between font-title-md text-title-md text-on-surface">
+<span class="">How long before my sofa is dry to sit on?</span>
+<span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">Thanks to our dual-vacuum industrial high-lift extraction units, 90% of moisture is extracted instantaneously. In standard Dubai air conditioning, sofas dry completely within 2 to 3.5 hours.</p>
+</details>
+<details class="group p-4 rounded-2xl bg-surface-container-lowest shadow-sm [&amp;_summary::-webkit-details-marker]:hidden cursor-pointer">
+<summary class="flex items-center justify-between font-title-md text-title-md text-on-surface">
+<span class="">Will hot water extraction shrink or bleed my linen sofa?</span>
+<span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">Never. We always perform a certified dye bleed and pH test on an unexposed corner prior to application. For pure linens and raw cotton, we use low-moisture specialized extraction chemistry.</p>
+</details>
+<details class="group p-4 rounded-2xl bg-surface-container-lowest shadow-sm [&amp;_summary::-webkit-details-marker]:hidden cursor-pointer">
+<summary class="flex items-center justify-between font-title-md text-title-md text-on-surface">
+<span class="">Do you bring water and electrical equipment?</span>
+<span class="material-symbols-outlined text-primary group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<p class="mt-2 font-body-sm text-body-sm text-on-surface-variant">Yes! JAB teams arrive equipped with specialized extraction machines, hoses, and eco-safe bio shampoos. We only require a regular electrical wall socket and domestic tap water.</p>
+</details>
+</div>
+</section>
+<!-- Interactive JavaScript -->
+<script>
+    (function () {
+      // 1. Before & After Slider Logic
+      const sliderBox = document.getElementById('slider-box');
+      const beforeWrapper = document.getElementById('before-wrapper');
+      const sliderHandle = document.getElementById('slider-handle');
+
+      if (sliderBox && beforeWrapper && sliderHandle) {
+        let isDragging = false;
+
+        function setSliderPosition(clientX) {
+          const rect = sliderBox.getBoundingClientRect();
+          let offsetX = clientX - rect.left;
+          if (offsetX < 0) offsetX = 0;
+          if (offsetX > rect.width) offsetX = rect.width;
+          const percentage = (offsetX / rect.width) * 100;
+          beforeWrapper.style.width = percentage + '%';
+          sliderHandle.style.left = percentage + '%';
+        }
+
+        sliderBox.addEventListener('mousedown', (e) => {
+          isDragging = true;
+          setSliderPosition(e.clientX);
+        });
+
+        window.addEventListener('mousemove', (e) => {
+          if (!isDragging) return;
+          setSliderPosition(e.clientX);
+        });
+
+        window.addEventListener('mouseup', () => {
+          isDragging = false;
+        });
+
+        sliderBox.addEventListener('touchstart', (e) => {
+          if (e.touches.length > 0) {
+            setSliderPosition(e.touches[0].clientX);
+          }
+        }, { passive: true });
+
+        sliderBox.addEventListener('touchmove', (e) => {
+          if (e.touches.length > 0) {
+            setSliderPosition(e.touches[0].clientX);
+          }
+        }, { passive: true });
+      }
+
+      // 2. Scenario Presets for Before/After
+      const tabButtons = document.querySelectorAll('.ba-tab-btn');
+      const captionEl = document.getElementById('ba-caption');
+      const scenarios = {
+        coffee: {
+          caption: "Beige Linen Sectional: Dark Coffee & Fruit Stains",
+          beforeAlt: "Soiled beige linen sofa cushion heavily stained with dark tea, dried coffee spills and dust accumulation before upholstery cleaning treatment",
+          afterAlt: "Pristine spotless beige linen sectional sofa cushion completely clean and bright, restored to perfection after deep hot water extraction cleaning"
+        },
+        dust: {
+          caption: "Velvet Lounge: Desert Sand & Daily Grime",
+          beforeAlt: "Deep navy velvet armchair coated in dull desert sand and embedded fine dust with flattened fiber nap before specialized extraction",
+          afterAlt: "Rich revitalized royal navy velvet armchair with groomed fiber nap and dust-free radiant fabric sheen"
+        },
+        leather: {
+          caption: "Italian Leather: Grease & Micro-Creases Nourished",
+          beforeAlt: "Dry dull cracked leather lounge chair with visible grease spots on armrests before professional conditioning",
+          afterAlt: "Supple polished leather armchair deeply nourished with beeswax and organic oils showing smooth glowing leather texture"
+        }
+      };
+
+      tabButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          tabButtons.forEach(b => {
+            b.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            b.classList.add('text-on-surface-variant');
+          });
+          btn.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          btn.classList.remove('text-on-surface-variant');
+
+          const sc = scenarios[btn.getAttribute('data-scenario')];
+          if (sc && captionEl) {
+            captionEl.textContent = sc.caption;
+            const bImg = document.getElementById('before-img');
+            const aImg = document.getElementById('after-img');
+            if (bImg) bImg.setAttribute('data-alt', sc.beforeAlt);
+            if (aImg) aImg.setAttribute('data-alt', sc.afterAlt);
+          }
+        });
+      });
+
+      // 3. Sofa Booking Calculation Logic
+      let basePrice = 179;
+      const chips = document.querySelectorAll('.sofa-chip');
+      const totalDisplay = document.getElementById('booking-total');
+      const scotchgardInput = document.getElementById('addon-scotchgard');
+      const mattressInput = document.getElementById('addon-mattress');
+
+      function calculateTotal() {
+        let total = basePrice;
+        if (scotchgardInput && scotchgardInput.checked) total += parseInt(scotchgardInput.value, 10);
+        if (mattressInput && mattressInput.checked) total += parseInt(mattressInput.value, 10);
+        if (totalDisplay) totalDisplay.textContent = total;
+      }
+
+      chips.forEach(chip => {
+        chip.addEventListener('click', () => {
+          chips.forEach(c => {
+            c.classList.remove('bg-primary', 'text-on-primary', 'shadow-sm');
+            c.classList.add('bg-surface-container');
+            const spanTitle = c.querySelector('span:first-child');
+            if (spanTitle) spanTitle.classList.add('text-on-surface');
+            const spanPrice = c.querySelector('span:last-child');
+            if (spanPrice) spanPrice.classList.add('text-secondary');
+          });
+
+          chip.classList.add('bg-primary', 'text-on-primary', 'shadow-sm');
+          chip.classList.remove('bg-surface-container');
+          const activeTitle = chip.querySelector('span:first-child');
+          if (activeTitle) activeTitle.classList.remove('text-on-surface');
+          const activePrice = chip.querySelector('span:last-child');
+          if (activePrice) {
+            activePrice.classList.remove('text-secondary');
+            activePrice.classList.add('text-primary-fixed-dim');
+          }
+
+          basePrice = parseInt(chip.getAttribute('data-price'), 10);
+          calculateTotal();
+        });
+      });
+
+      if (scotchgardInput) scotchgardInput.addEventListener('change', calculateTotal);
+      if (mattressInput) mattressInput.addEventListener('change', calculateTotal);
+
+      // Default Date setup to tomorrow
+      const dateInput = document.getElementById('booking-date');
+      if (dateInput) {
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        dateInput.value = tomorrow.toISOString().split('T')[0];
+      }
+
+      // 4. Form Submission Simulation
+      const bookingForm = document.getElementById('sofa-booking-form');
+      const successModal = document.getElementById('booking-success-modal');
+
+      if (bookingForm && successModal) {
+        bookingForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          bookingForm.classList.add('hidden');
+          successModal.classList.remove('hidden');
+        });
+      }
+    })();
+  </script>
+</div><footer class="w-full bg-surface-container-low text-on-surface px-gutter-mobile pt-space-xl pb-12 mt-space-xl"><div class="flex flex-col gap-space-lg"><div class="flex flex-col gap-2"><div class="flex items-center gap-2"><span class="font-headline-md text-headline-sm text-primary">JAB Cleaning Services</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">White-glove residential and executive commercial cleaning services across Dubai's finest addresses. Eco-friendly chemistry, vetted specialists, and pristine hospitality standards.</p></div><div class="flex flex-col gap-3"><span class="font-label-md text-label-md uppercase tracking-wider text-secondary">Direct Concierge</span><a class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors" href="https://wa.me/971568578302" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined text-[20px] text-primary">call</span><span class="font-body-md text-body-md font-medium">+971 56 857 8302</span></a><a class="flex items-center gap-3 text-on-surface hover:text-primary transition-colors" href="mailto:Jabcleaningservice@gmail.com"><span class="material-symbols-outlined text-[20px] text-primary">mail</span><span class="font-body-md text-body-md font-medium truncate"><span style="font-family: InterVariable, system-ui, sans-serif; font-size: 14px; text-align: center; background-color: rgb(255, 255, 255);" class="">JABCleaningServiceLLC@proton.me</span></span></a><div class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-[20px] text-primary">location_on</span><span class="font-body-md text-body-md">Dubai, United Arab Emirates</span></div><div class="flex items-center gap-3 text-on-surface-variant"><span class="material-symbols-outlined text-[20px] text-primary">schedule</span><span class="font-body-sm text-body-sm">Mon - Sat: 08:00 AM - 06:00 PM</span></div></div><div class="grid grid-cols-2 gap-4 pt-2"><div class="flex flex-col gap-2"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Quick Links</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" data-path="services" href="#">Services</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" data-path="sofa-cleaning" href="#">Sofa Sanitization</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" data-path="pricing" href="#">Dubai Pricing</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" data-path="service-areas" href="#">Service Areas</a></div><div class="flex flex-col gap-2"><span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary">Organization</span><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" data-path="about-us" href="#">About Us</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" data-path="reviews" href="#">Client Reviews</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" data-path="staff-login" href="#">Staff Portal</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-primary" data-path="admin-portal" href="#">Admin Access</a></div></div><div class="pt-4 flex flex-col gap-1"><p class="font-label-sm text-label-sm text-on-surface-variant/70">© 2025 JAB Cleaning Services LLC. Dubai, UAE. All Rights Reserved.</p></div></div></footer></main><nav class="fixed bottom-0 w-full z-50 pb-safe bg-surface-container-lowest/95 backdrop-blur-xl shadow-[0_-4px_20px_rgba(0,0,0,0.06)]"><div class="h-20 px-gutter-mobile flex items-center justify-between gap-space-sm"><a class="flex-1 h-12 rounded-xl bg-[#25D366] text-white flex items-center justify-center gap-2 font-label-md text-label-md shadow-sm active:scale-95 transition-all" href="https://wa.me/971568578302?text=Hello%20JAB%20Cleaning%20Services%2C%20I%20would%20like%20to%20inquire%20about%20your%20cleaning%20services." rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[22px]">chat</span><span class="">WhatsApp</span></a><a class="flex-1 h-12 rounded-xl bg-primary text-on-primary flex items-center justify-center gap-2 font-label-md text-label-md shadow-md active:scale-95 transition-all" data-path="book-a-cleaning" href="#"><span class="material-symbols-outlined text-[22px]">event_available</span><span class="">Book Now</span></a></div></nav><script>(function(){const toggleBtn=document.getElementById('drawer-toggle-btn');const closeBtn=document.getElementById('drawer-close-btn');const drawer=document.getElementById('mobile-drawer');const overlay=document.getElementById('menu-overlay');function openDrawer(){if(drawer&&overlay){drawer.classList.remove('-translate-x-full');overlay.classList.remove('opacity-0','pointer-events-none');}}function closeDrawer(){if(drawer&&overlay){drawer.classList.add('-translate-x-full');overlay.classList.add('opacity-0','pointer-events-none');}}if(toggleBtn)toggleBtn.addEventListener('click',openDrawer);if(closeBtn)closeBtn.addEventListener('click',closeDrawer);if(overlay)overlay.addEventListener('click',closeDrawer);})();</script>
+
+</body></html>

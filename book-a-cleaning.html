@@ -1,0 +1,586 @@
+<!DOCTYPE html><html class="h-full" lang="en"><head><meta charset="utf-8"><meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" name="viewport"><meta content="mobile_stack" name="shell-type"><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"><link href="https://fonts.googleapis.com" rel="preconnect"><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"><link href="https://fonts.googleapis.com/css2?family=Noto+Serif:ital,wght@0,400..700;1,400..700&amp;family=Plus+Jakarta+Sans:ital,wght@0,300..800;1,300..800&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"><style>@layer base{html,body{width:100%;margin:0;padding:0;min-height:100%;}body{overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent;}.pb-safe{padding-bottom:env(safe-area-inset-bottom,0px);}.pt-safe{padding-top:env(safe-area-inset-top,0px);}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{colors:{"secondary":"#745a37","on-primary":"#ffffff","tertiary-container":"#005b3d","surface-variant":"#d8e3fb","primary-container":"#0f5a47","outline-variant":"#bfc9c3","inverse-primary":"#90d4bc","surface-container-high":"#dee8ff","primary":"#004132","on-tertiary":"#ffffff","secondary-fixed-dim":"#e3c196","on-background":"#111c2d","on-error":"#ffffff","outline":"#6f7974","primary-fixed-dim":"#90d4bc","surface-dim":"#cfdaf2","on-secondary":"#ffffff","on-primary-container":"#8ccfb7","on-secondary-fixed":"#291800","tertiary-fixed-dim":"#4edea3","on-surface":"#111c2d","on-primary-fixed-variant":"#00513f","on-tertiary-fixed":"#002113","secondary-fixed":"#ffddb4","surface-bright":"#f9f9ff","surface-tint":"#256956","surface":"#f9f9ff","on-primary-fixed":"#002118","inverse-on-surface":"#ecf1ff","error":"#ba1a1a","on-surface-variant":"#3f4945","on-secondary-fixed-variant":"#5a4222","on-error-container":"#93000a","surface-container-low":"#f0f3ff","surface-container-lowest":"#ffffff","on-tertiary-container":"#47d99e","surface-container-highest":"#d8e3fb","secondary-container":"#fedaad","tertiary":"#00412b","primary-fixed":"#acf1d7","on-secondary-container":"#785e3b","error-container":"#ffdad6","background":"#f9f9ff","on-tertiary-fixed-variant":"#005236","tertiary-fixed":"#6ffbbe","surface-container":"#e7eeff","inverse-surface":"#263143"},borderRadius:{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},spacing:{"space-xs":"0.25rem","space-lg":"1.5rem","gutter":"1.5rem","margin":"3rem","space-sm":"0.5rem","gutter-mobile":"1rem","space-md":"1rem","space-xl":"2.5rem","margin-mobile":"1.25rem"},fontFamily:{"body-lg":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"display-lg-mobile":["Noto Serif"],"body-md":["Plus Jakarta Sans"],"display-lg":["Noto Serif"],"body-sm":["Plus Jakarta Sans"],"label-sm":["Plus Jakarta Sans"],"headline-md":["Noto Serif"],"headline-lg":["Noto Serif"],"title-md":["Plus Jakarta Sans"],"label-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Noto Serif"]},fontSize:{"body-lg":["18px",{"lineHeight":"28px","fontWeight":"400"}],"headline-sm":["20px",{"lineHeight":"28px","fontWeight":"600"}],"display-lg-mobile":["36px",{"lineHeight":"44px","letterSpacing":"-0.01em","fontWeight":"600"}],"body-md":["15px",{"lineHeight":"24px","fontWeight":"400"}],"display-lg":["56px",{"lineHeight":"64px","letterSpacing":"-0.02em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","fontWeight":"400"}],"label-sm":["11px",{"lineHeight":"14px","letterSpacing":"0.08em","fontWeight":"700"}],"headline-md":["26px",{"lineHeight":"34px","fontWeight":"500"}],"headline-lg":["38px",{"lineHeight":"46px","letterSpacing":"-0.015em","fontWeight":"600"}],"title-md":["17px",{"lineHeight":"24px","fontWeight":"600"}],"label-md":["13px",{"lineHeight":"18px","letterSpacing":"0.04em","fontWeight":"600"}],"headline-lg-mobile":["28px",{"lineHeight":"36px","letterSpacing":"-0.01em","fontWeight":"600"}]}}}</script></head><body class="bg-surface font-body-md text-on-surface antialiased flex flex-col min-h-screen"><header class="fixed top-0 w-full z-50 bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)] pt-safe"><div class="h-16 px-gutter-mobile flex items-center justify-between gap-space-sm"><div class="flex items-center gap-2 min-w-0"><button aria-label="Go Back" class="w-11 h-11 flex items-center justify-center text-primary active:scale-95 transition-transform" onclick="history.back()"><span class="material-symbols-outlined text-[24px]">arrow_back</span></button><h1 class="font-title-md text-title-md text-on-surface truncate tracking-tight">Book A Cleaning</h1></div><div class="flex items-center gap-space-xs shrink-0"><a aria-label="WhatsApp Concierge" class="w-11 h-11 rounded-full bg-[#25D366]/10 text-[#075E54] flex items-center justify-center hover:bg-[#25D366]/20 active:scale-95 transition-all" href="https://wa.me/971568578302" rel="noopener noreferrer" target="_blank"><span class="material-symbols-outlined text-[22px]">chat</span></a><img alt="Profile" class="w-8 h-8 rounded-full object-cover shrink-0" src="https://lh3.googleusercontent.com/aida/AEtjO1WxJixjKiL9i4DzT6J4UlEjleTSsk5gpfi7f2t9bhx33jzChxbfoxpms5RdqM7R4qYCR724HE2zd-qj1uR7fjELaL65E_8nbjuexWdtmGor8adZRKBXm_Ff8W_uR6YPzzu2ZShTOKGxfXPbZ3X-dl2kPjG4gp4gv7Qvoj-AfcqVLgf9WKmkEpETq13-1bZegmMmeMQEkQPLLH5XqFrHqC7KlGlQ-BE14KkOFjB6p24mMV_K-WCNZo9ro8C24xhB7gz4Bg5jeBkBtg"></div></div></header><main class="flex-1 flex flex-col relative w-full pt-16 bg-surface"><div class="flex flex-col w-full pb-12">
+<div class="px-gutter-mobile pt-space-md pb-space-sm bg-surface-container-low">
+<div class="flex items-center justify-between mb-space-sm">
+<div class="flex flex-col">
+<span class="font-label-sm text-label-sm uppercase tracking-widest text-secondary font-bold">JAB Prestige Concierge</span>
+<span class="font-headline-sm text-headline-sm text-primary">Dubai Bespoke Booking</span>
+</div>
+<div class="px-space-sm py-1 bg-secondary-container/60 rounded-full flex items-center gap-1.5 shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary animate-pulse"></span>
+<span class="font-label-sm text-label-sm text-on-secondary-container uppercase tracking-wider">Verified Crew</span>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2 pt-space-xs pb-space-xs">
+<button class="flex flex-col items-center gap-1.5 group text-left" id="step-tab-1" onclick="goToStep(1)" type="button">
+<div class="w-full h-1.5 rounded-full transition-all duration-300 bg-primary" id="step-indicator-1"></div>
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-primary font-bold" id="step-label-1">1. Services</span>
+</div>
+</button>
+<button class="flex flex-col items-center gap-1.5 group text-left" id="step-tab-2" onclick="goToStep(2)" type="button">
+<div class="w-full h-1.5 rounded-full transition-all duration-300 bg-surface-variant" id="step-indicator-2"></div>
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="step-label-2">2. Property</span>
+</div>
+</button>
+<button class="flex flex-col items-center gap-1.5 group text-left" id="step-tab-3" onclick="goToStep(3)" type="button">
+<div class="w-full h-1.5 rounded-full transition-all duration-300 bg-surface-variant" id="step-indicator-3"></div>
+<div class="flex items-center gap-1">
+<span class="font-label-sm text-label-sm text-on-surface-variant" id="step-label-3">3. Schedule</span>
+</div>
+</button>
+</div>
+</div>
+<div class="px-gutter-mobile mt-space-md flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-md" id="step-content-1">
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">cleaning_services</span>
+<span class="font-title-md text-title-md text-on-surface">Select Primary Service</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary bg-secondary-fixed/50 px-2 py-0.5 rounded-full">Dubai Standard</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Tailored hospital-grade, pet-safe formulations and certified specialists.</p>
+<div class="grid grid-cols-2 gap-2.5 pt-1">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="service_type" onchange="handleServiceSelection(this.value)" type="radio" value="Villa &amp; Home Cleaning">
+<div class="p-space-sm rounded-xl bg-surface-container-low peer-checked:bg-primary peer-checked:text-on-primary transition-all flex flex-col gap-1 h-full shadow-sm">
+<span class="material-symbols-outlined text-[20px]">villa</span>
+<span class="font-label-md text-label-md leading-tight">Villa &amp; Home Clean</span>
+<span class="font-label-sm text-label-sm opacity-80">Full sanitation</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="service_type" onchange="handleServiceSelection(this.value)" type="radio" value="Deep Cleaning">
+<div class="p-space-sm rounded-xl bg-surface-container-low peer-checked:bg-primary peer-checked:text-on-primary transition-all flex flex-col gap-1 h-full shadow-sm">
+<span class="material-symbols-outlined text-[20px]">sanitizer</span>
+<span class="font-label-md text-label-md leading-tight">Deep Cleaning</span>
+<span class="font-label-sm text-label-sm opacity-80">Grout, vents, detail</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="service_type" onchange="handleServiceSelection(this.value)" type="radio" value="Sofa &amp; Upholstery Cleaning">
+<div class="p-space-sm rounded-xl bg-surface-container-low peer-checked:bg-primary peer-checked:text-on-primary transition-all flex flex-col gap-1 h-full shadow-sm">
+<span class="material-symbols-outlined text-[20px]">chair</span>
+<span class="font-label-md text-label-md leading-tight">Sofa &amp; Upholstery</span>
+<span class="font-label-sm text-label-sm opacity-80">Steam extraction</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="service_type" onchange="handleServiceSelection(this.value)" type="radio" value="Move-In/Move-Out">
+<div class="p-space-sm rounded-xl bg-surface-container-low peer-checked:bg-primary peer-checked:text-on-primary transition-all flex flex-col gap-1 h-full shadow-sm">
+<span class="material-symbols-outlined text-[20px]">swap_horiz</span>
+<span class="font-label-md text-label-md leading-tight">Move In / Out</span>
+<span class="font-label-sm text-label-sm opacity-80">Turnover certified</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="service_type" onchange="handleServiceSelection(this.value)" type="radio" value="Office Cleaning">
+<div class="p-space-sm rounded-xl bg-surface-container-low peer-checked:bg-primary peer-checked:text-on-primary transition-all flex flex-col gap-1 h-full shadow-sm">
+<span class="material-symbols-outlined text-[20px]">corporate_fare</span>
+<span class="font-label-md text-label-md leading-tight">Office &amp; Studio</span>
+<span class="font-label-sm text-label-sm opacity-80">Workplace hygiene</span>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="service_type" onchange="handleServiceSelection(this.value)" type="radio" value="Regular Maid Service">
+<div class="p-space-sm rounded-xl bg-surface-container-low peer-checked:bg-primary peer-checked:text-on-primary transition-all flex flex-col gap-1 h-full shadow-sm">
+<span class="material-symbols-outlined text-[20px]">schedule</span>
+<span class="font-label-md text-label-md leading-tight">Regular Maid</span>
+<span class="font-label-sm text-label-sm opacity-80">Weekly/Bi-weekly</span>
+</div>
+</label>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-md" id="sofa-detail-module">
+<div class="flex items-center gap-2">
+<div class="w-8 h-8 rounded-full bg-secondary/15 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[18px]">weekend</span>
+</div>
+<div>
+<span class="font-title-md text-title-md text-on-surface block leading-tight">Upholstery &amp; Fabric Specification</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Steam or dry chemical extraction</span>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface">Material Texture</span>
+<div class="flex flex-wrap gap-2">
+<button class="sofa-fabric-chip px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-body-sm active:scale-95 transition-all" onclick="selectChip(this, 'sofa-fabric')" type="button">Fabric</button>
+<button class="sofa-fabric-chip px-3 py-1.5 rounded-lg bg-primary text-on-primary font-body-sm active:scale-95 transition-all" onclick="selectChip(this, 'sofa-fabric')" type="button">Leather</button>
+<button class="sofa-fabric-chip px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-body-sm active:scale-95 transition-all" onclick="selectChip(this, 'sofa-fabric')" type="button">Velvet</button>
+<button class="sofa-fabric-chip px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-body-sm active:scale-95 transition-all" onclick="selectChip(this, 'sofa-fabric')" type="button">Suede</button>
+<button class="sofa-fabric-chip px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-body-sm active:scale-95 transition-all" onclick="selectChip(this, 'sofa-fabric')" type="button">L-Shape Sectional</button>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface">Configuration</span>
+<select class="w-full bg-surface-container-low text-on-surface rounded-xl p-2.5 font-body-sm outline-none focus:bg-surface-variant" id="sofa-seats">
+<option value="1-Seater Armchair">1-Seater Armchair</option>
+<option value="2-Seater Loveseat">2-Seater Loveseat</option>
+<option selected="" value="3-Seater Classic">3-Seater Classic</option>
+<option value="5-Seater Living Set">5-Seater Living Set</option>
+<option value="7+ Seater Modular">7+ Modular Sectional</option>
+</select>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface">Rug Add-on</span>
+<select class="w-full bg-surface-container-low text-on-surface rounded-xl p-2.5 font-body-sm outline-none focus:bg-surface-variant" id="rug-count">
+<option value="None">None</option>
+<option value="1 Area Rug">1 Area Rug</option>
+<option value="2 Persian / Silk Rugs">2 Persian/Silk Rugs</option>
+<option value="3+ Area Rugs">3+ Area Rugs</option>
+</select>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface">Primary Condition &amp; Treatment</span>
+<div class="grid grid-cols-2 gap-2">
+<label class="flex items-center gap-2 p-2 bg-surface-container-low rounded-lg text-on-surface cursor-pointer">
+<input class="accent-primary rounded" id="stain-coffee" type="checkbox">
+<span class="font-body-sm text-body-sm">Coffee / Beverage</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-low rounded-lg text-on-surface cursor-pointer">
+<input class="accent-primary rounded" id="stain-pet" type="checkbox">
+<span class="font-body-sm text-body-sm">Pet Odor / Hair</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-low rounded-lg text-on-surface cursor-pointer">
+<input checked="" class="accent-primary rounded" id="stain-dust" type="checkbox">
+<span class="font-body-sm text-body-sm">Dust Allergens</span>
+</label>
+<label class="flex items-center gap-2 p-2 bg-surface-container-low rounded-lg text-on-surface cursor-pointer">
+<input class="accent-primary rounded" id="stain-deep" type="checkbox">
+<span class="font-body-sm text-body-sm">Deep Oil Stains</span>
+</label>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface">Upload Photo for Precise Quote (Optional)</span>
+<div class="bg-surface-container-low p-4 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer hover:bg-surface-variant transition-all" id="drop-zone" onclick="document.getElementById('photo-input').click()">
+<span class="material-symbols-outlined text-secondary text-[28px] mb-1">add_photo_alternate</span>
+<span class="font-label-md text-label-md text-on-surface font-semibold" id="upload-status">Tap to snap or upload item</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">JPG, PNG or HEIC up to 10MB</span>
+<input accept="image/*" class="hidden" id="photo-input" onchange="previewUpload(this)" type="file">
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-title-md text-title-md text-on-surface">Equipment &amp; Organic Chemicals</span>
+<span class="material-symbols-outlined text-primary text-[20px]">eco</span>
+</div>
+<div class="flex flex-col gap-2">
+<label class="flex items-start gap-3 p-space-sm rounded-xl bg-surface-container-low cursor-pointer">
+<input checked="" class="mt-1 accent-primary" name="equipment_option" type="radio" value="JAB Full Supply">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Cleaners bring full materials &amp; Kärcher machine</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Includes hospital-grade detergents, vacuum, microfiber &amp; ladder.</span>
+</div>
+</label>
+<label class="flex items-start gap-3 p-space-sm rounded-xl bg-surface-container-low cursor-pointer">
+<input class="mt-1 accent-primary" name="equipment_option" type="radio" value="Customer Supplies">
+<div class="flex flex-col">
+<span class="font-label-md text-label-md text-on-surface font-semibold">Customer provides all cleaning materials</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Only labor requested with private residence supplies.</span>
+</div>
+</label>
+</div>
+</div>
+<button class="w-full py-3.5 bg-primary text-on-primary font-headline-sm text-headline-sm rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-98 transition-all" onclick="goToStep(2)" type="button">
+<span>Continue to Property &amp; Schedule</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+<div class="hidden flex flex-col gap-space-md" id="step-content-2">
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">domain</span>
+<span class="font-title-md text-title-md text-on-surface">Property Architecture</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary uppercase tracking-wider">Step 2 of 3</span>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<button class="prop-type-btn p-3 rounded-xl bg-primary text-on-primary flex flex-col gap-1 transition-all shadow-sm text-left" onclick="selectPropertyType(this, 'Luxury Villa')" type="button">
+<span class="material-symbols-outlined text-[20px]">home_work</span>
+<span class="font-label-md text-label-md font-semibold">Luxury Villa</span>
+<span class="font-body-sm text-body-sm opacity-80">Standalone / Compound</span>
+</button>
+<button class="prop-type-btn p-3 rounded-xl bg-surface-container text-on-surface flex flex-col gap-1 transition-all shadow-sm text-left" onclick="selectPropertyType(this, 'Apartment')" type="button">
+<span class="material-symbols-outlined text-[20px]">apartment</span>
+<span class="font-label-md text-label-md font-semibold">Apartment</span>
+<span class="font-body-sm text-body-sm opacity-70">Tower / Low-rise</span>
+</button>
+<button class="prop-type-btn p-3 rounded-xl bg-surface-container text-on-surface flex flex-col gap-1 transition-all shadow-sm text-left" onclick="selectPropertyType(this, 'Townhouse')" type="button">
+<span class="material-symbols-outlined text-[20px]">holiday_village</span>
+<span class="font-label-md text-label-md font-semibold">Townhouse</span>
+<span class="font-body-sm text-body-sm opacity-70">Multi-level duplex</span>
+</button>
+<button class="prop-type-btn p-3 rounded-xl bg-surface-container text-on-surface flex flex-col gap-1 transition-all shadow-sm text-left" onclick="selectPropertyType(this, 'Office / Commercial')" type="button">
+<span class="material-symbols-outlined text-[20px]">storefront</span>
+<span class="font-label-md text-label-md font-semibold">Commercial</span>
+<span class="font-body-sm text-body-sm opacity-70">Office / Retail</span>
+</button>
+</div>
+<div class="flex flex-col gap-space-sm pt-2">
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Bedrooms</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold" id="bed-display">3 Bedrooms</span>
+</div>
+<div class="grid grid-cols-6 gap-1 bg-surface-container-low p-1 rounded-xl">
+<button class="bed-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBedroom('Studio', this)" type="button">St</button>
+<button class="bed-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBedroom('1 Bed', this)" type="button">1</button>
+<button class="bed-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBedroom('2 Bed', this)" type="button">2</button>
+<button class="bed-chip py-1.5 text-center font-label-md text-label-md rounded-lg bg-primary text-on-primary" onclick="setBedroom('3 Bed', this)" type="button">3</button>
+<button class="bed-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBedroom('4 Bed', this)" type="button">4</button>
+<button class="bed-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBedroom('5+ Bed', this)" type="button">5+</button>
+</div>
+</div>
+<div class="flex flex-col gap-1.5">
+<div class="flex justify-between items-center">
+<span class="font-label-md text-label-md text-on-surface">Bathrooms</span>
+<span class="font-label-sm text-label-sm text-secondary font-bold" id="bath-display">3 Bathrooms</span>
+</div>
+<div class="grid grid-cols-6 gap-1 bg-surface-container-low p-1 rounded-xl">
+<button class="bath-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBathroom('1 Bath', this)" type="button">1</button>
+<button class="bath-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBathroom('2 Bath', this)" type="button">2</button>
+<button class="bath-chip py-1.5 text-center font-label-md text-label-md rounded-lg bg-primary text-on-primary" onclick="setBathroom('3 Bath', this)" type="button">3</button>
+<button class="bath-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBathroom('4 Bath', this)" type="button">4</button>
+<button class="bath-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBathroom('5 Bath', this)" type="button">5</button>
+<button class="bath-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface" onclick="setBathroom('6+ Bath', this)" type="button">6+</button>
+</div>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">pin_drop</span>
+<span class="font-title-md text-title-md text-on-surface">Dubai Community &amp; Address</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Dubai Region / Neighborhood</span>
+<select class="w-full bg-surface-container-low text-on-surface rounded-xl p-3 font-body-sm outline-none focus:bg-surface-variant" id="dubai-area">
+<option value="Palm Jumeirah">Palm Jumeirah</option>
+<option selected="" value="Downtown Dubai">Downtown Dubai &amp; Burj Khalifa</option>
+<option value="Dubai Marina">Dubai Marina &amp; JBR</option>
+<option value="Emirates Hills / Meadows">Emirates Hills / The Meadows</option>
+<option value="Jumeirah Village Circle (JVC)">Jumeirah Village Circle (JVC / JVT)</option>
+<option value="Business Bay">Business Bay</option>
+<option value="Dubai Hills Estate">Dubai Hills Estate</option>
+<option value="Arabian Ranches">Arabian Ranches I &amp; II</option>
+<option value="DIFC">DIFC Financial District</option>
+<option value="Al Barsha / Umm Suqeim">Al Barsha / Umm Suqeim</option>
+<option value="Mirdif / Dubai Silicon Oasis">Mirdif / Silicon Oasis</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Building / Villa No.</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-xl p-2.5 font-body-sm outline-none focus:bg-surface-variant" id="prop-building" placeholder="e.g. Marina Gate II" type="text">
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Unit / Flat / Villa #</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-xl p-2.5 font-body-sm outline-none focus:bg-surface-variant" id="prop-unit" placeholder="e.g. Penthouse 4201" type="text">
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Street Address &amp; Landmarks</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-xl p-2.5 font-body-sm outline-none focus:bg-surface-variant" id="prop-street" placeholder="e.g. Al Mustaqbal St, next to Address Hotel" type="text">
+</div>
+</div>
+<div class="flex gap-2">
+<button class="w-1/3 py-3.5 bg-surface-container text-on-surface font-title-md text-title-md rounded-xl active:scale-95 transition-all" onclick="goToStep(1)" type="button">Back</button>
+<button class="w-2/3 py-3.5 bg-primary text-on-primary font-headline-sm text-headline-sm rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-98 transition-all" onclick="goToStep(3)" type="button">
+<span>Date &amp; Details</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
+</button>
+</div>
+</div>
+<div class="hidden flex flex-col gap-space-md" id="step-content-3">
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">calendar_today</span>
+<span class="font-title-md text-title-md text-on-surface">Schedule &amp; Arrival Slot</span>
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface">Preferred Cleaning Date</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-xl p-3 font-body-sm outline-none focus:bg-surface-variant" id="booking-date" type="date">
+</div>
+<div class="flex flex-col gap-1.5">
+<span class="font-label-md text-label-md text-on-surface">Arrival Window</span>
+<div class="grid grid-cols-3 gap-2">
+<button class="time-slot-chip p-2.5 rounded-xl bg-primary text-on-primary text-center flex flex-col items-center gap-1 active:scale-95 transition-all" onclick="setTimeSlot('Morning (8am - 12pm)', this)" type="button">
+<span class="material-symbols-outlined text-[18px]">wb_twilight</span>
+<span class="font-label-sm text-label-sm font-semibold">Morning</span>
+<span class="font-label-sm text-label-sm opacity-80">8am - 12pm</span>
+</button>
+<button class="time-slot-chip p-2.5 rounded-xl bg-surface-container text-on-surface text-center flex flex-col items-center gap-1 active:scale-95 transition-all" onclick="setTimeSlot('Afternoon (12pm - 4pm)', this)" type="button">
+<span class="material-symbols-outlined text-[18px]">light_mode</span>
+<span class="font-label-sm text-label-sm font-semibold">Afternoon</span>
+<span class="font-label-sm text-label-sm opacity-70">12pm - 4pm</span>
+</button>
+<button class="time-slot-chip p-2.5 rounded-xl bg-surface-container text-on-surface text-center flex flex-col items-center gap-1 active:scale-95 transition-all" onclick="setTimeSlot('Evening (4pm - 8pm)', this)" type="button">
+<span class="material-symbols-outlined text-[18px]">nightlight</span>
+<span class="font-label-sm text-label-sm font-semibold">Evening</span>
+<span class="font-label-sm text-label-sm opacity-70">4pm - 8pm</span>
+</button>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-space-md rounded-2xl shadow-sm flex flex-col gap-space-md">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-[22px]">contact_phone</span>
+<span class="font-title-md text-title-md text-on-surface">Client &amp; Gate Credentials</span>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Your Full Name *</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-xl p-3 font-body-sm outline-none focus:bg-surface-variant" id="client-name" placeholder="Sheikh / Mr / Ms..." type="text">
+</div>
+<div class="grid grid-cols-2 gap-2">
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Mobile Number *</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-xl p-3 font-body-sm outline-none focus:bg-surface-variant" id="client-phone" placeholder="050 123 4567" type="tel">
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">WhatsApp Dispatch</span>
+<div class="flex items-center bg-surface-container-low rounded-xl px-2">
+<span class="text-on-surface-variant font-body-sm font-semibold">+971</span>
+<input class="w-full bg-transparent text-on-surface p-3 font-body-sm outline-none" id="client-whatsapp" placeholder="56 857 8302" type="tel">
+</div>
+</div>
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Email Address (For Invoice / PDF)</span>
+<input class="w-full bg-surface-container-low text-on-surface rounded-xl p-3 font-body-sm outline-none focus:bg-surface-variant" id="client-email" placeholder="client@emirates.ae" type="email">
+</div>
+<div class="flex flex-col gap-1">
+<span class="font-label-md text-label-md text-on-surface">Gate Pass &amp; Community Instructions</span>
+<textarea class="w-full bg-surface-container-low text-on-surface rounded-xl p-2.5 font-body-sm outline-none focus:bg-surface-variant" id="client-instructions" placeholder="e.g., Security code at barrier gate; visitor parking spot #12; pet locked in garden room." rows="2"></textarea>
+</div>
+</div>
+<div class="bg-secondary-fixed/30 p-space-sm rounded-xl flex items-center gap-2">
+<span class="material-symbols-outlined text-secondary text-[22px]">verified_user</span>
+<span class="font-body-sm text-body-sm text-on-secondary-fixed leading-tight">Notification copy automatically logged to <strong class="font-semibold">Jabcleaningservice@gmail.com</strong></span>
+</div>
+<div class="flex flex-col gap-2.5">
+<button class="w-full py-3.5 bg-[#25D366] text-white font-headline-sm text-headline-sm rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-98 transition-all" onclick="dispatchWhatsAppOrder()" type="button">
+<span class="material-symbols-outlined text-[24px]">chat</span>
+<span>Book Instantly via WhatsApp</span>
+</button>
+<button class="w-full py-3.5 bg-primary text-on-primary font-headline-sm text-headline-sm rounded-xl shadow-md flex items-center justify-center gap-2 active:scale-98 transition-all" onclick="submitBooking()" type="button">
+<span class="material-symbols-outlined text-[20px]">send</span>
+<span>Submit Booking Request</span>
+</button>
+<button class="w-full py-2.5 text-on-surface-variant font-label-md text-label-md rounded-lg active:scale-95 transition-all text-center" onclick="goToStep(2)" type="button">
+          Edit Property &amp; Architecture Details
+        </button>
+</div>
+</div>
+</div>
+<div class="fixed inset-0 z-50 bg-on-surface/60 backdrop-blur-sm hidden flex items-center justify-center p-gutter-mobile" id="confirmation-modal">
+<div class="w-full max-w-md bg-surface-container-lowest rounded-3xl p-space-lg shadow-2xl flex flex-col gap-space-md animate-fade-in">
+<div class="w-16 h-16 rounded-full bg-primary/10 text-primary mx-auto flex items-center justify-center">
+<span class="material-symbols-outlined text-[36px]">task_alt</span>
+</div>
+<div class="text-center flex flex-col gap-1">
+<span class="font-label-sm text-label-sm uppercase tracking-wider text-secondary font-bold">Booking Request Confirmed</span>
+<span class="font-headline-md text-headline-md text-primary">JAB Cleaning Dubai</span>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">Our dispatch concierge has reserved your slot and assigned certified crew members.</p>
+</div>
+<div class="bg-surface-container-low p-space-md rounded-2xl flex flex-col gap-2">
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant uppercase">Booking Ref:</span>
+<span class="font-label-md text-label-md text-primary font-bold tracking-wider" id="modal-ref-id">JAB-2026-DXB</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Service:</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold" id="modal-service-val">Villa Cleaning</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Location:</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold" id="modal-area-val">Downtown Dubai</span>
+</div>
+<div class="flex justify-between items-center">
+<span class="font-label-sm text-label-sm text-on-surface-variant">Date &amp; Slot:</span>
+<span class="font-body-sm text-body-sm text-on-surface font-semibold" id="modal-date-val">Tomorrow, Morning</span>
+</div>
+</div>
+<div class="flex flex-col gap-2">
+<a class="w-full py-3 bg-[#25D366] text-white font-title-md text-title-md rounded-xl flex items-center justify-center gap-2 text-center shadow-sm" href="https://wa.me/971568578302" target="_blank">
+<span class="material-symbols-outlined text-[20px]">chat</span>
+<span>Open WhatsApp Concierge</span>
+</a>
+<button class="w-full py-3 bg-surface-container text-on-surface font-title-md text-title-md rounded-xl" onclick="closeModal()" type="button">
+          Done
+        </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let bookingState = {
+    step: 1,
+    service: 'Villa & Home Cleaning',
+    propertyType: 'Luxury Villa',
+    bedrooms: '3 Bed',
+    bathrooms: '3 Bath',
+    timeSlot: 'Morning (8am - 12pm)',
+    fabric: 'Leather'
+  };
+
+  const today = new Date();
+  today.setDate(today.getDate() + 1);
+  const dateInput = document.getElementById('booking-date');
+  if (dateInput) {
+    dateInput.value = today.toISOString().split('T')[0];
+  }
+
+  function goToStep(step) {
+    bookingState.step = step;
+    
+    document.getElementById('step-content-1').classList.add('hidden');
+    document.getElementById('step-content-2').classList.add('hidden');
+    document.getElementById('step-content-3').classList.add('hidden');
+    
+    document.getElementById('step-content-' + step).classList.remove('hidden');
+
+    for (let i = 1; i <= 3; i++) {
+      const ind = document.getElementById('step-indicator-' + i);
+      const lbl = document.getElementById('step-label-' + i);
+      if (i <= step) {
+        ind.className = 'w-full h-1.5 rounded-full transition-all duration-300 bg-primary';
+        lbl.className = 'font-label-sm text-label-sm text-primary font-bold';
+      } else {
+        ind.className = 'w-full h-1.5 rounded-full transition-all duration-300 bg-surface-variant';
+        lbl.className = 'font-label-sm text-label-sm text-on-surface-variant';
+      }
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function handleServiceSelection(val) {
+    bookingState.service = val;
+    const sofaModule = document.getElementById('sofa-detail-module');
+    if (val === 'Sofa & Upholstery Cleaning') {
+      sofaModule.classList.add('ring-2', 'ring-secondary');
+      setTimeout(() => sofaModule.classList.remove('ring-2', 'ring-secondary'), 800);
+    }
+  }
+
+  function selectChip(btn, type) {
+    document.querySelectorAll('.' + type + '-chip').forEach(el => {
+      el.className = type + '-chip px-3 py-1.5 rounded-lg bg-surface-container text-on-surface font-body-sm active:scale-95 transition-all';
+    });
+    btn.className = type + '-chip px-3 py-1.5 rounded-lg bg-primary text-on-primary font-body-sm active:scale-95 transition-all';
+    bookingState.fabric = btn.innerText;
+  }
+
+  function selectPropertyType(btn, val) {
+    document.querySelectorAll('.prop-type-btn').forEach(el => {
+      el.className = 'prop-type-btn p-3 rounded-xl bg-surface-container text-on-surface flex flex-col gap-1 transition-all shadow-sm text-left';
+    });
+    btn.className = 'prop-type-btn p-3 rounded-xl bg-primary text-on-primary flex flex-col gap-1 transition-all shadow-sm text-left';
+    bookingState.propertyType = val;
+  }
+
+  function setBedroom(val, btn) {
+    document.querySelectorAll('.bed-chip').forEach(el => {
+      el.className = 'bed-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface';
+    });
+    btn.className = 'bed-chip py-1.5 text-center font-label-md text-label-md rounded-lg bg-primary text-on-primary';
+    bookingState.bedrooms = val;
+    document.getElementById('bed-display').innerText = val.includes('Studio') ? 'Studio' : val + 'rooms';
+  }
+
+  function setBathroom(val, btn) {
+    document.querySelectorAll('.bath-chip').forEach(el => {
+      el.className = 'bath-chip py-1.5 text-center font-label-md text-label-md rounded-lg text-on-surface';
+    });
+    btn.className = 'bath-chip py-1.5 text-center font-label-md text-label-md rounded-lg bg-primary text-on-primary';
+    bookingState.bathrooms = val;
+    document.getElementById('bath-display').innerText = val + 'rooms';
+  }
+
+  function setTimeSlot(val, btn) {
+    document.querySelectorAll('.time-slot-chip').forEach(el => {
+      el.className = 'time-slot-chip p-2.5 rounded-xl bg-surface-container text-on-surface text-center flex flex-col items-center gap-1 active:scale-95 transition-all';
+    });
+    btn.className = 'time-slot-chip p-2.5 rounded-xl bg-primary text-on-primary text-center flex flex-col items-center gap-1 active:scale-95 transition-all';
+    bookingState.timeSlot = val;
+  }
+
+  function previewUpload(input) {
+    if (input.files && input.files[0]) {
+      const fileName = input.files[0].name;
+      document.getElementById('upload-status').innerText = 'Attached: ' + fileName.slice(0, 18) + '...';
+      document.getElementById('drop-zone').classList.add('bg-primary-fixed-dim/20');
+    }
+  }
+
+  function getFormData() {
+    const name = document.getElementById('client-name').value.trim() || 'Dubai Resident';
+    const phone = document.getElementById('client-phone').value.trim() || '+971 56 857 8302';
+    const area = document.getElementById('dubai-area').value;
+    const building = document.getElementById('prop-building').value.trim() || 'Private Villa';
+    const unit = document.getElementById('prop-unit').value.trim() || 'Suite 1';
+    const date = document.getElementById('booking-date').value || 'Upcoming Schedule';
+    const equip = document.querySelector('input[name="equipment_option"]:checked').value;
+    const instructions = document.getElementById('client-instructions').value.trim();
+
+    return { name, phone, area, building, unit, date, equip, instructions };
+  }
+
+  function dispatchWhatsAppOrder() {
+    const data = getFormData();
+    const ref = 'JAB-' + Math.floor(1000 + Math.random() * 9000) + '-DXB';
+
+    let msg = `*NEW BOOKING REQUEST - JAB CLEANING SERVICES*\n` +
+              `Ref: ${ref}\n` +
+              `--------------------------------\n` +
+              `*Customer:* ${data.name}\n` +
+              `*Contact:* ${data.phone}\n` +
+              `*Service:* ${bookingState.service}\n` +
+              `*Property:* ${bookingState.propertyType} (${bookingState.bedrooms}, ${bookingState.bathrooms})\n` +
+              `*Area:* ${data.area}\n` +
+              `*Address:* ${data.building}, Unit ${data.unit}\n` +
+              `*Date:* ${data.date}\n` +
+              `*Arrival Slot:* ${bookingState.timeSlot}\n` +
+              `*Equipment:* ${data.equip}\n`;
+
+    if (bookingState.service === 'Sofa & Upholstery Cleaning') {
+      const sofaSeats = document.getElementById('sofa-seats').value;
+      const rug = document.getElementById('rug-count').value;
+      msg += `*Upholstery:* ${bookingState.fabric}, ${sofaSeats}, Rugs: ${rug}\n`;
+    }
+
+    if (data.instructions) {
+      msg += `*Notes/Gate Pass:* ${data.instructions}\n`;
+    }
+
+    msg += `--------------------------------\n` +
+           `Please confirm dispatch & official quotation.`;
+
+    const encoded = encodeURI(msg);
+    window.open(`https://wa.me/971568578302?text=${encoded}`, '_blank');
+  }
+
+  function submitBooking() {
+    const data = getFormData();
+    const ref = 'JAB-' + Math.floor(1000 + Math.random() * 9000) + '-DXB';
+    
+    document.getElementById('modal-ref-id').innerText = ref;
+    document.getElementById('modal-service-val').innerText = bookingState.service;
+    document.getElementById('modal-area-val').innerText = data.area;
+    document.getElementById('modal-date-val').innerText = data.date + ' (' + bookingState.timeSlot.split(' ')[0] + ')';
+
+    document.getElementById('confirmation-modal').classList.remove('hidden');
+  }
+
+  function closeModal() {
+    document.getElementById('confirmation-modal').classList.add('hidden');
+    goToStep(1);
+  }
+</script></main></body></html>
